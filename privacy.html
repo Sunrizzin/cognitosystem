@@ -754,7 +754,8 @@ a.btn-quiet:hover, .btn-quiet:hover { color: var(--label); background: var(--sep
           <li>questions and conversation context used by Tutor, Voice Tutor, explanations, hints, translation, rewriting, quality review, or search-grounded generation;</li>
           <li>generated output returned to the app.</li>
         </ul>
-        <p>These requests are generally processed through Google Firebase AI Logic and Google Gemini. Compatible text requests may automatically fall back to DeepSeek when the primary provider fails before returning output, so the same request may be processed by both providers. After a successful fallback, compatible requests may temporarily continue using DeepSeek. Routing does not determine your country or storefront. Media, Live audio, URL context and explicitly requested Google Search do not use this fallback. Search-grounded features may use Google Search. Provider processing, security, retention, and international transfer practices may apply.</p>
+        <p>Cognito generally processes AI requests through Google Firebase AI Logic and Google Gemini. Search-grounded features may use Google Search. Provider processing, security, retention, and international transfer practices may apply.</p>
+        <p>Some app versions before 2.7.0 may send compatible text requests to DeepSeek if Gemini fails before returning output. Both providers may process the same request. After a successful fallback, these versions may temporarily continue using DeepSeek for compatible text requests. Routing does not determine your country or storefront. Media, Live audio, URL context and explicitly requested Google Search do not use this fallback. Cognito 2.7.0 removed this fallback.</p>
 
         <h3>Shared topic cache</h3>
         <p>Eligible card creation from an ordinary study topic may store the topic and original AI-generated questions and answers in a shared Firestore cache. A later request with the same topic and generation settings may reuse that result. Cached answers are not represented as teacher-reviewed. This technical cache is not a public profile or sharing feed.</p>
@@ -811,7 +812,7 @@ a.btn-quiet:hover, .btn-quiet:hover { color: var(--label); background: var(--sep
             <tr><td>Apple</td><td>App Store distribution and purchases, StoreKit, iCloud/CloudKit sync, APNs notifications, device permissions, and Apple Ads attribution.</td></tr>
             <tr><td>Google Firebase</td><td>Anonymous authentication, analytics, Crashlytics, Firestore, App Check, Cloud Messaging, and Firebase AI Logic.</td></tr>
             <tr><td>Google Gemini and Search</td><td>AI generation, tutoring, content transformation, and search-grounded responses when those features are requested.</td></tr>
-            <tr><td>DeepSeek</td><td>Automatic fallback for compatible text AI requests.</td></tr>
+            <tr><td>DeepSeek</td><td>Fallback for compatible text AI requests in some app versions before 2.7.0.</td></tr>
             <tr><td>Website hosting provider</td><td>Delivery and security of cognitosystem.com, which may involve standard request logs such as IP address, browser type, and access time.</td></tr>
           </tbody>
         </table></div>
