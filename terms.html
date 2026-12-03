@@ -1,863 +1,168 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Terms of Use — Cognito System</title>
-<meta name="description" content="The terms that govern your use of the Cognito System app, AI study features, subscriptions, website and related services.">
-<meta name="theme-color" content="#ba4e27" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#984020" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://cognitosystem.com/terms.html">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://cognitosystem.com/terms.html">
-<meta property="og:site_name" content="Cognito System">
-<meta property="og:title" content="Terms of Use — Cognito System">
-<meta property="og:description" content="The terms that govern your use of the Cognito System app, AI study features, subscriptions, website and related services.">
-<meta property="og:image" content="https://cognitosystem.com/logo-new.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Terms of Use — Cognito System">
-<meta name="twitter:description" content="The terms that govern your use of the Cognito System app, AI study features, subscriptions, website and related services.">
-<meta name="twitter:image" content="https://cognitosystem.com/logo-new.png">
-<meta name="robots" content="index, follow">
-<style>
-/* ==========================================================================
-   Cognito System — web design tokens.
-   Every value below is lifted from the app's own design system:
-   AnkiMate/DesignSystem/DesignSystem.swift (DS.Radius, DS.Spacing, DS.Shadow,
-   DS.Typography), DesignSystem/ThemeColor.swift (Tangerine #FF6B35) and
-   Dashboard/AmbientHeroHeader.swift (the accent field + echo rings).
-   ========================================================================== */
-
-:root {
-  color-scheme: light dark;
-
-  /* Apple system palette — Light Mode */
-  --bg: #f2f2f7;              /* systemGroupedBackground */
-  --surface: #ffffff;         /* secondarySystemGroupedBackground = DS contentSurface */
-  --fill: #f2f2f7;            /* systemGray6  — DS bgFill */
-  --fill-2: #e5e5ea;          /* systemGray5  — DS bgFillSecondary */
-  --label: #000000;
-  /* Apple ships secondaryLabel at .60, which is 3.4:1 on white — fine behind
-     iOS's larger dynamic type, short of WCAG AA for 15-17px web copy. Same
-     hue, carried at the alpha that clears 4.5:1 on BOTH page planes. */
-  --label-2: rgba(60, 60, 67, .76);
-  --label-3: rgba(60, 60, 67, .30);   /* decorative glyphs only — 1.7:1 */
-  --separator: rgba(60, 60, 67, .29);
-  --hairline: rgba(0, 0, 0, .10);   /* DS.Color.surfaceBorder, light */
-
-  /* Tangerine — the app's default accent, and the field it paints */
-  --accent: #ff6b35;
-  --accent-ink: #ba4e27;      /* accessibleFilledBackground(.light): 5:1 on white */
-  --accent-strong: #ad4924;   /* base x 0.93 — accent text on #f2f2f7 (5.0:1) */
-  --field-top: #d4592c;       /* base x 1.14 */
-  --field-mid: #ba4e27;       /* base */
-  --field-low: #984020;       /* base x 0.82 */
-  --field-bar: #b24b25;       /* base x 0.96 — collapsed bar's lower stop */
-  /* DS.Color.filledButtonLabel = systemBackground: the label on any solid
-     accent control follows the APPEARANCE, not the accent's luminance. */
-  --btn-label: #ffffff;
-  /* The app's compactActionLabel: a control on a permanently white surface
-     keeps the LIGHT-mode accent ink in both appearances
-     (accent.accessibleFilledBackground(scheme: .light)). */
-  --accent-on-white: #ba4e27;
-
-  --green: #34c759;
-
-  /* Accent washes at DS.Opacity tokens, written literally so no browser has to
-     resolve a colour function for a load-bearing surface. */
-  --tint-08: rgba(255, 107, 53, .08);
-  --tint-12: rgba(255, 107, 53, .12);
-  --tint-20: rgba(255, 107, 53, .20);
-
-  /* DS.Radius */
-  --r-sm: 8px;  --r-md: 12px; --r-card: 14px;
-  --r-lg: 16px; --r-xl: 20px; --r-xxxl: 28px;
-
-  /* DS.Shadow */
-  --sh-sm: 0 2px 4px rgba(0, 0, 0, .08);
-  --sh-md: 0 4px 8px rgba(0, 0, 0, .10);
-  --sh-lg: 0 6px 12px rgba(0, 0, 0, .10);
-
-  /* DS.Spacing (4pt grid) */
-  --s-xs: 4px; --s-sm: 8px;  --s-md: 12px; --s-lg: 16px;
-  --s-xl: 24px; --s-xxl: 32px; --s-xxxl: 48px;
-
-  --hit: 44px;                /* DS.Layout.minimumInteractiveDimension */
-  --measure: 700px;           /* DS.Layout.maxContentWidth */
-  --max: 1120px;
-
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-          "Segoe UI", system-ui, sans-serif;
-  --rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont,
-             system-ui, sans-serif;
-  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --surface: #1c1c1e;
-    --fill: #1c1c1e;
-    --fill-2: #2c2c2e;
-    --label: #ffffff;
-    --label-2: rgba(235, 235, 245, .60);
-    --label-3: rgba(235, 235, 245, .30);
-    --separator: rgba(84, 84, 88, .65);
-    --hairline: rgba(255, 255, 255, .14);
-    --accent-ink: #ff6b35;    /* accessibleFilledBackground(.dark) */
-    --accent-strong: #ff6b35;
-    --btn-label: #000000;
-    /* The app sinks the whole field by 0.82 in Dark Mode so a saturated
-       plane never glares against a black content sheet. */
-    --field-top: #ae4924;
-    --field-mid: #984020;
-    --field-low: #7d341a;
-    --field-bar: #92411f;
-    --sh-sm: 0 2px 4px rgba(0, 0, 0, .40);
-    --sh-md: 0 4px 8px rgba(0, 0, 0, .45);
-    --sh-lg: 0 6px 12px rgba(0, 0, 0, .50);
-  }
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-body {
-  margin: 0;
-  min-width: 320px;
-  background: var(--bg);
-  color: var(--label);
-  font-family: var(--sans);
-  font-size: 17px;          /* .body */
-  line-height: 22px;
-  -webkit-font-smoothing: antialiased;
-  -webkit-text-size-adjust: 100%;
-}
-
-img, svg { display: block; max-width: 100%; }
-/* Every inline glyph carries .ic. Without an intrinsic width an SVG falls back
-   to 300x150, which silently blows a row's height apart — this is the floor,
-   and the per-context rules below refine it. DS.Icon.md is 18pt. */
-svg.ic { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: -.18em; }
-a { color: var(--accent-strong); }
-a:hover { color: var(--accent); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-/* --- Apple type ramp (points map 1:1 to px) ------------------------------ */
-.t-large   { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -.4px; }
-.t-title   { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.3px; }
-.t-title2  { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.2px; }
-.t-title3  { font-size: 20px; line-height: 25px; font-weight: 600; letter-spacing: -.2px; }
-.t-head    { font-size: 17px; line-height: 22px; font-weight: 600; }
-.t-body    { font-size: 17px; line-height: 24px; }
-.t-callout { font-size: 16px; line-height: 21px; }
-.t-sub     { font-size: 15px; line-height: 21px; }
-.t-foot    { font-size: 13px; line-height: 18px; }
-.t-cap     { font-size: 12px; line-height: 16px; }
-.t-cap2    { font-size: 11px; line-height: 13px; }
-
-/* Display roles sit above the ramp and are SF Rounded, exactly as
-   DS.Typography.DisplayRole declares (design: .rounded). */
-.d-hero, .d-stat, .d-statmed, .d-display, .d-statsm {
-  font-family: var(--rounded); font-weight: 700; letter-spacing: -.02em;
-}
-.d-hero    { font-size: clamp(40px, 5.4vw, 64px); line-height: 1.03; }
-.d-stat    { font-size: 48px; line-height: 1.05; }
-.d-statmed { font-size: 36px; line-height: 1.1; }
-.d-display { font-size: 32px; line-height: 1.15; }
-.d-statsm  { font-size: 26px; line-height: 1.15; }
-.num       { font-family: var(--rounded); font-variant-numeric: tabular-nums; }
-
-.eyebrow {
-  font-size: 11px; line-height: 13px; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase;
-}
-
-.muted { color: var(--label-2); }
-
-/* --- Layout -------------------------------------------------------------- */
-.wrap { width: min(100% - 40px, var(--max)); margin-inline: auto; }
-.measure { max-width: var(--measure); }
-
-.section { padding: var(--s-xxxl) 0; }
-.section-head { display: flex; flex-direction: column; gap: var(--s-md); margin-bottom: var(--s-xl); }
-.section-head .kicker { color: var(--accent-ink); }
-.section-head p { margin: 0; color: var(--label-2); max-width: 620px; }
-.section-head h2 { margin: 0; max-width: 720px; }
-
-/* --- Controls ------------------------------------------------------------ */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-sm);
-  min-height: 54px;                 /* AmbientPrimaryButtonStyle */
-  padding: 0 var(--s-xl);
-  border: 0; border-radius: var(--r-card);
-  font: inherit; font-size: 17px; font-weight: 600;
-  text-decoration: none; cursor: pointer;
-}
-
-/* Inverted primary: the interface's own plane, carrying the accent, on the
-   accent field — AmbientPrimaryButtonStyle. */
-a.btn-invert, .btn-invert { background: var(--surface); color: var(--accent-ink); box-shadow: var(--sh-md); }
-a.btn-invert:hover, .btn-invert:hover { color: var(--accent-ink); filter: brightness(.98); }
-/* Field-native secondary: the streak chip's white .18 fill. */
-a.btn-ghost, .btn-ghost { background: rgba(255, 255, 255, .18); color: #fff; }
-a.btn-ghost:hover, .btn-ghost:hover { background: rgba(255, 255, 255, .26); color: #fff; }
-/* Filled accent on a content plane. */
-a.btn-accent, .btn-accent { background: var(--accent-ink); color: var(--btn-label); box-shadow: var(--sh-md); }
-a.btn-accent:hover, .btn-accent:hover { color: var(--btn-label); filter: brightness(1.06); }
-a.btn-quiet, .btn-quiet {
-  background: var(--fill-2); color: var(--label);
-  box-shadow: none; border: .75px solid var(--hairline);
-}
-a.btn-quiet:hover, .btn-quiet:hover { color: var(--label); background: var(--separator); }
-.btn-sm { min-height: 36px; padding: 0 var(--s-lg); font-size: 15px; border-radius: 999px; }
-
-/* --- Content surface (dsContentBackground) ------------------------------- */
-.card {
-  background: var(--surface);
-  border: .75px solid var(--hairline);        /* DS.Border.subtle */
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-sm);
-}
-.card-xl { border-radius: var(--r-xl); }
-/* dsContentBackground(accentColor:) → 1pt accent @ DS.Opacity.medium */
-.card-accent { border: 1px solid var(--tint-20); }
-
-/* Icon in a tinted circle — DSIconBadge, the app's most-repeated idiom
-   (40pt circle, fill at DS.Opacity.light = 0.12, body-sized glyph). */
-.badge {
-  flex: none; width: 40px; height: 40px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--tint-12);
-  color: var(--accent-ink);
-}
-.badge svg { width: 20px; height: 20px; }
-.badge .num { font-size: 17px; font-weight: 600; }
-
-/* Chip — TagView, unselected: systemGray5 fill, secondary label,
-   0.5pt separator ring, caption semibold, 8/4 padding. */
-.chip {
-  display: inline-flex; align-items: center;
-  padding: var(--s-xs) var(--s-sm);
-  border-radius: 999px;
-  border: .5px solid var(--separator);
-  background: var(--fill-2);
-  color: var(--label-2);
-  font-size: 12px; line-height: 16px; font-weight: 600;
-}
-
-/* Inset grouped list — one card, hairline separators inset past the glyph. */
-.list { list-style: none; margin: 0; padding: 0; }
-.list > li { display: flex; gap: var(--s-lg); padding: var(--s-lg); align-items: flex-start; }
-.list > li + li { border-top: .75px solid var(--hairline); }
-.list h3 { margin: 0 0 2px; }
-.list p { margin: 0; color: var(--label-2); }
-
-/* --- The accent field --------------------------------------------------- */
-/* Flat colour by design: Liquid Glass stays in the navigation layer.
-   An earlier accent-background attempt in the app got this wrong by keeping
-   glass panels on top of the plane. */
-.field {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  /* Same three stops the app derives from the accent, re-ordered so every
-     stop under text is at least the base: white on base is 4.99:1, white on
-     the lowest stop 6.80:1. The x1.14 highlight is confined to the top 8%,
-     which the navigation bar covers. */
-  background: linear-gradient(to bottom, var(--field-top), var(--field-mid) 8%, var(--field-low));
-  color: #fff;
-}
-.field a:not([class*="btn"]) { color: #fff; }
-/* The app dims field copy to white .80/.75. On the web the same plane has to
-   clear 4.5:1, so secondary field copy stops at .90 and anything 13px or
-   smaller stays pure white. */
-.field-dim { color: rgba(255, 255, 255, .90); }
-.field .eyebrow, .field .notes, .field .updated { color: #fff; }
-
-/* Concentric outlines that give the plane depth without a glow or a glass
-   layer, fading out with distance from the corner they radiate from. */
-.echo {
-  position: absolute; top: -168px; right: -46px; width: 340px; height: 340px;
-  pointer-events: none; z-index: -1;
-  -webkit-mask-image: radial-gradient(circle at 100% 0%, #fff 0 46%, transparent 100%);
-          mask-image: radial-gradient(circle at 100% 0%, #fff 0 46%, transparent 100%);
-}
-.echo i {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  display: block; border-radius: 50%;
-  border-style: solid; border-color: rgba(255, 255, 255, .10);
-}
-.echo i:nth-child(1) { width: 240px; height: 240px; border-width: 26px; }
-.echo i:nth-child(2) {
-  width: 340px; height: 340px; border-width: 14px;
-  border-color: rgba(255, 255, 255, .07);
-}
-
-/* The content sheet rides up over the field's lower edge by
-   AmbientHeroHeader.sheetOverlap = DS.Radius.xxxl. */
-.sheet {
-  position: relative;
-  margin-top: calc(-1 * var(--r-xxxl));
-  border-radius: var(--r-xxxl) var(--r-xxxl) 0 0;
-  background: var(--bg);
-}
-
-/* --- Navigation ---------------------------------------------------------- */
-/* The app's collapsed header: the pinned bar and the expanded field read as
-   the same plane (AmbientFieldPalette.barGradient), so the bar never appears
-   as a second surface floating over the hero. */
-.nav {
-  position: sticky; top: 0; z-index: 30;
-  background: linear-gradient(to bottom, var(--field-mid), var(--field-bar));
-  -webkit-backdrop-filter: saturate(140%) blur(20px);
-          backdrop-filter: saturate(140%) blur(20px);
-  padding-top: env(safe-area-inset-top);
-}
-.nav-in {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: var(--s-xl); min-height: 60px;
-}
-.brand {
-  display: inline-flex; align-items: center; gap: var(--s-md);
-  color: #fff; text-decoration: none; font-size: 17px; font-weight: 600;
-  letter-spacing: -.2px;
-}
-.brand .mark { width: 32px; height: 32px; flex: none; box-shadow: var(--sh-sm); border-radius: 7px; }
-.nav-links { display: flex; align-items: center; gap: var(--s-xl); }
-.nav-links a { color: rgba(255, 255, 255, .92); text-decoration: none; font-size: 15px; }
-.nav-links a:hover { color: #fff; }
-.nav-links a.nav-cta, .nav-cta {
-  min-height: var(--hit); display: inline-flex; align-items: center; padding: 0 var(--s-lg);
-  border-radius: 999px; background: #fff; color: var(--accent-on-white);
-  font-size: 15px; font-weight: 600; text-decoration: none;
-}
-.nav-links a.nav-cta:hover, .nav-cta:hover { color: var(--accent-on-white); background: #f2f2f7; }
-@media (max-width: 720px) { .nav-links .hide-sm { display: none; } }
-
-.skip {
-  position: fixed; z-index: 100; left: 16px; top: 12px;
-  padding: 10px 14px; border-radius: var(--r-md);
-  background: var(--surface); color: var(--label); text-decoration: none;
-  transform: translateY(-160%);
-}
-.skip:focus { transform: none; }
-
-/* --- Hero --------------------------------------------------------------- */
-.hero { padding: var(--s-xxxl) 0 calc(var(--s-xxxl) + var(--r-xxxl)); }
-.hero-grid {
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  align-items: center; gap: clamp(32px, 5vw, 72px);
-}
-.hero h1 { margin: var(--s-lg) 0 var(--s-lg); max-width: 15ch; }
-.hero h1 .q { color: rgba(255, 255, 255, .72); display: block; }
-.hero h1 .a { display: block; }
-.hero-lede { margin: 0; max-width: 44ch; font-size: 17px; line-height: 25px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-md); margin-top: var(--s-xl); }
-.notes { display: flex; flex-wrap: wrap; gap: var(--s-lg); margin: var(--s-xl) 0 0; padding: 0; list-style: none; }
-.notes li { display: inline-flex; align-items: center; gap: var(--s-sm); font-size: 13px; }
-.notes svg { width: 14px; height: 14px; flex: none; }
-
-/* --- Device frame ------------------------------------------------------- */
-.device-slot { display: grid; place-items: center; }
-/* The frame's proportions come from the capture itself (iPhone 17 Pro,
-   402x874pt), so the screenshot is never cropped or letterboxed. */
-.phone {
-  width: min(410px, 100%);
-  padding: 10px; border-radius: 54px; background: #1c1c1e;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .30), inset 0 0 0 .75px rgba(255, 255, 255, .12);
-}
-.screen {
-  aspect-ratio: 402 / 874;
-  overflow: hidden; border-radius: 44px; background: #fff;
-}
-.screen img { width: 100%; height: 100%; object-fit: cover; }
-
-/* --- Proof strip -------------------------------------------------------- */
-.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.proof > div { padding: var(--s-xl); }
-.proof > div + div { border-left: .75px solid var(--hairline); }
-.proof dt { font-family: var(--rounded); font-size: 36px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; color: var(--accent-ink); }
-.proof dd { margin: var(--s-xs) 0 0; color: var(--label-2); font-size: 13px; line-height: 18px; }
-
-/* --- Chip cloud --------------------------------------------------------- */
-.cloud { display: flex; flex-wrap: wrap; gap: var(--s-sm); }
-.fine { margin: var(--s-lg) 0 0; color: var(--label-2); font-size: 13px; line-height: 18px; max-width: 68ch; }
-
-/* --- Steps -------------------------------------------------------------- */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-lg); }
-.step { padding: var(--s-xl); }
-.step h3 { margin: var(--s-lg) 0 var(--s-sm); }
-.step p { margin: 0; color: var(--label-2); font-size: 15px; line-height: 21px; }
-
-/* --- Feature lists ------------------------------------------------------ */
-/* Both grouped cards stretch to the taller one, and their rows share one
-   track height, so the hairline separators line up straight across the pair
-   instead of drifting with each row's copy length. */
-.cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-lg); align-items: stretch; }
-.cols-2 > .list { display: grid; grid-auto-rows: 1fr; }
-.list h3 { font-size: 17px; line-height: 22px; font-weight: 600; }
-.list p { font-size: 15px; line-height: 21px; }
-
-/* --- Privacy band ------------------------------------------------------- */
-.band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: var(--s-xxl); padding: var(--s-xl); align-items: center; }
-.band h2 { margin: var(--s-md) 0; }
-.band p { margin: 0 0 var(--s-lg); color: var(--label-2); }
-.band .list > li { padding: var(--s-md) 0; align-items: center; }
-.band .list > li:first-child { padding-top: 0; }
-/* `.band p` carries a 16px bottom margin for the prose column. Inside the
-   list that margin made each paragraph's box 37px tall while the glyph beside
-   it stayed 20px, so centring the row put the text 8px above the check. */
-.band .list p { margin: 0; }
-.band .list svg { width: 20px; height: 20px; flex: none; color: var(--green); }
-
-/* --- Plans -------------------------------------------------------------- */
-.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-lg); align-items: stretch; }
-/* Column layout so the call to action sits on the card's floor whatever
-   the list above it costs — the two cards then end on the same line. */
-.plan { padding: var(--s-xl); display: flex; flex-direction: column; }
-.plan .tier { color: var(--accent-ink); }
-.plan h3 { margin: var(--s-sm) 0 var(--s-sm); }
-.plan > p { margin: 0 0 var(--s-lg); color: var(--label-2); font-size: 15px; line-height: 21px; }
-.plan ul { list-style: none; margin: 0 0 var(--s-xl); padding: 0; display: grid; gap: var(--s-md); }
-.plan ul:last-of-type { margin-bottom: auto; }
-.plan .btn { margin-top: var(--s-xl); }
-.plan li { display: flex; gap: var(--s-md); align-items: flex-start; font-size: 15px; line-height: 21px; }
-.plan li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--accent-ink); }
-.plan .btn { width: 100%; }
-.plan-note { margin: var(--s-lg) 0 0; color: var(--label-2); font-size: 13px; line-height: 18px; max-width: 84ch; }
-
-/* --- FAQ ---------------------------------------------------------------- */
-.faq > details { border-top: .75px solid var(--hairline); }
-.faq > details:first-child { border-top: 0; }
-.faq summary {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--s-lg);
-  min-height: var(--hit); padding: var(--s-lg);
-  font-size: 17px; font-weight: 600; cursor: pointer; list-style: none;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary svg { width: 18px; height: 18px; flex: none; color: var(--label-3); transition: transform .2s ease-in-out; }
-.faq details[open] summary svg { transform: rotate(45deg); }
-@media (prefers-reduced-motion: reduce) { .faq summary svg { transition: none; } }
-.faq details > p { margin: 0; padding: 0 var(--s-lg) var(--s-lg); color: var(--label-2); font-size: 15px; line-height: 21px; max-width: 76ch; }
-
-/* --- Closing field + footer -------------------------------------------- */
-.close { padding: var(--s-xxxl) 0; text-align: center; }
-.close h2 { margin: 0 auto var(--s-md); max-width: 22ch; }
-.close p { margin: 0 auto var(--s-xl); max-width: 52ch; color: rgba(255, 255, 255, .90); }
-.close .btn { margin-inline: auto; }
-
-.foot { padding: var(--s-xl) 0 calc(var(--s-xl) + env(safe-area-inset-bottom)); background: var(--bg); }
-.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-md); }
-.foot, .foot a { color: var(--label-2); font-size: 13px; line-height: 18px; }
-.foot a { text-decoration: none; }
-.foot a:hover { color: var(--label); }
-.foot-links { display: flex; flex-wrap: wrap; gap: var(--s-lg); }
-.foot-links a { padding-block: var(--s-sm); }
-
-/* --- Legal pages -------------------------------------------------------- */
-.legal-hero { padding: var(--s-xxl) 0 calc(var(--s-xxl) + var(--r-xxxl)); }
-.legal-hero h1 { margin: var(--s-md) 0; }
-.legal-hero .lede { margin: 0; max-width: 60ch; font-size: 17px; line-height: 25px; }
-.legal-hero .updated { display: inline-block; margin-top: var(--s-lg); font-size: 13px; }
-.legal { padding: var(--s-xl) 0 var(--s-xxxl); }
-.legal-body { max-width: var(--measure); }
-.legal-body section { padding: var(--s-xl) 0; border-top: .75px solid var(--hairline); }
-.legal-body section:first-of-type { border-top: 0; }
-.legal-body h2 { margin: 0 0 var(--s-md); font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.2px; }
-.legal-body h3 { margin: var(--s-lg) 0 var(--s-sm); font-size: 17px; line-height: 22px; font-weight: 600; }
-.legal-body p, .legal-body li { color: var(--label-2); font-size: 16px; line-height: 24px; }
-.legal-body p { margin: 0 0 var(--s-md); }
-.legal-body ul { margin: 0 0 var(--s-md); padding-left: var(--s-xl); display: grid; gap: var(--s-sm); }
-.legal-body strong { color: var(--label); font-weight: 600; }
-.summary { padding: var(--s-xl); margin-bottom: var(--s-xl); }
-.summary h2 { margin: 0 0 var(--s-md); font-size: 20px; line-height: 25px; font-weight: 600; }
-.summary ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-md); }
-.summary li { display: flex; gap: var(--s-md); align-items: flex-start; font-size: 15px; line-height: 21px; color: var(--label-2); }
-.summary li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--accent-ink); }
-.note {
-  padding: var(--s-lg); border-radius: var(--r-card);
-  background: var(--tint-08);
-  border: .75px solid var(--tint-20);
-}
-.note p:last-child { margin-bottom: 0; }
-.toc { display: flex; flex-wrap: wrap; gap: var(--s-sm); margin-bottom: var(--s-xl); }
-.toc a { text-decoration: none; }
-.toc a:hover .chip { background: var(--separator); }
-
-/* --- Responsive --------------------------------------------------------- */
-@media (max-width: 1000px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .band { grid-template-columns: minmax(0, 1fr); gap: var(--s-xl); }
-}
-@media (max-width: 860px) {
-  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .proof > div:nth-child(3) { border-left: 0; }
-  .proof > div:nth-child(n + 3) { border-top: .75px solid var(--hairline); }
-  .steps, .cols-2, .plans { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 560px) {
-  .wrap { width: calc(100% - 32px); }
-  .phone { border-radius: 46px; }
-  .screen { border-radius: 36px; }
-  .section { padding: var(--s-xxl) 0; }
-  .proof { grid-template-columns: minmax(0, 1fr); }
-  .proof > div + div { border-left: 0; border-top: .75px solid var(--hairline); }
-  .hero-actions .btn { width: 100%; }
-}
-
-/* Tables inside legal copy scroll inside their own container so the page body
-   never scrolls horizontally. */
-.tablewrap { overflow-x: auto; margin: 0 0 var(--s-md); -webkit-overflow-scrolling: touch; }
-.legal-body table { width: 100%; min-width: 460px; border-collapse: collapse; }
-.legal-body th, .legal-body td {
-  text-align: left; vertical-align: top;
-  padding: var(--s-md); border-bottom: .75px solid var(--hairline);
-  font-size: 15px; line-height: 21px; color: var(--label-2);
-}
-.legal-body th { color: var(--label); font-weight: 600; font-size: 13px; line-height: 18px; }
-.legal-body tbody tr:last-child td { border-bottom: 0; }
-
-/* ==========================================================================
-   Motion — mapped from the app's own semantic motion system,
-   AnkiMate/DesignSystem/MotionSystem.swift.
-
-   Its springs are converted to CSS `linear()` easings sampled from the real
-   step response rather than eyeballed as a cubic-bezier, so the page settles
-   on exactly the curves the app settles on:
-
-     DS.Motion.Role.reveal   spring(response 0.48, damping 0.86)  — content arriving
-     .smooth(0.34, bounce 0)                                      — the accent field's
-                                                                    launch cascade
-     DS.Motion.Role.press    easeOut 0.14
-     DS.Motion.Role.ambient  easeInOut 8s, repeating, autoreversing
-
-   Two rules from that file are honoured literally rather than loosely:
-
-   1. "Spatial changes must never be interpolated with Reduce Motion." Every
-      transform below sits inside `prefers-reduced-motion: no-preference`, and
-      content arriving falls back to the specified `.fade(duration: 0.16)`.
-   2. The accent field's cascade is transform-only. The app's comment is
-      explicit about why: dimming it produced "a ghosted intermediate state
-      that read as an unfinished load", and the white call to action on an
-      orange plane is exactly where that shows. So the hero moves; it never
-      fades.
-
-   Scroll reveals use native scroll-driven animations, so the page still ships
-   no JavaScript at all. Browsers without them simply render the final state.
-   ========================================================================== */
-
-:root {
-  /* spring(0.48, 0.86) — settles in 0.633s, overshoots 0.50% */
-  --e-reveal: linear(0, 0.0424, 0.1412, 0.2649, 0.3935, 0.5149, 0.6226, 0.7142, 0.7893, 0.849, 0.8953, 0.9301, 0.9557, 0.9739, 0.9864, 0.9947, 0.9999, 1.003, 1.0045, 1.005, 1.0049, 1.0045, 1.0039, 1.0032, 1.0026, 1.0021, 1);
-  --d-reveal: .633s;
-  /* smooth(0.34, bounce 0) — critically damped, settles in 0.498s */
-  --e-smooth: linear(0, 0.0496, 0.1585, 0.2869, 0.4135, 0.5279, 0.6263, 0.7079, 0.7741, 0.8268, 0.8681, 0.9002, 0.9249, 0.9437, 0.958, 0.9688, 0.9768, 0.9829, 0.9874, 0.9907, 0.9932, 0.995, 0.9963, 0.9973, 0.9981, 0.9986, 1);
-  --d-smooth: .498s;
-  /* easeOut 0.14 */
-  --e-press: cubic-bezier(.33, 1, .68, 1);
-  --d-press: .14s;
-  --d-fade: .16s;      /* the Reduce Motion fallback the app specifies */
-}
-
-/* --- Press ---------------------------------------------------------------
-   DS.Motion.pressPresentation is a scale AND a 0.90 opacity dip; only the
-   scale is spatial, so only the scale is withheld under Reduce Motion. */
-.btn {
-  transition: filter var(--d-press) var(--e-press),
-              opacity var(--d-press) var(--e-press),
-              background-color var(--d-press) var(--e-press);
-}
-.btn:active { opacity: .90; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .btn {
-    transition: transform var(--d-press) var(--e-press),
-                box-shadow var(--d-press) var(--e-press),
-                filter var(--d-press) var(--e-press),
-                opacity var(--d-press) var(--e-press),
-                background-color var(--d-press) var(--e-press);
-  }
-  .btn:hover { transform: translate3d(0, -1px, 0); }
-  .btn:active { transform: scale(.98); }
-  .nav-cta { transition: background-color var(--d-press) var(--e-press); }
-}
-
-/* --- The accent field's launch cascade -----------------------------------
-   Travel grows down the stack exactly as AmbientHeroHeader stages it
-   (6, 8, 10, 12pt at 0, 0.02, 0.06, 0.10s). Transform only. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-copy > *,
-  .device-slot {
-    animation: ds-rise var(--d-smooth) var(--e-smooth) both;
-  }
-  .hero-copy > :nth-child(1) { --rise: 6px;  animation-delay: 0s; }
-  .hero-copy > :nth-child(2) { --rise: 8px;  animation-delay: .02s; }
-  .hero-copy > :nth-child(3) { --rise: 10px; animation-delay: .06s; }
-  .hero-copy > :nth-child(4) { --rise: 12px; animation-delay: .10s; }
-  .hero-copy > :nth-child(5) { --rise: 12px; animation-delay: .14s; }
-  .device-slot               { --rise: 14px; animation-delay: .06s; }
-}
-
-@keyframes ds-rise {
-  from { transform: translate3d(0, var(--rise, 8px), 0); }
-}
-
-/* --- Content arriving on scroll ------------------------------------------
-   The app's idiom for this is `.move(edge:).combined(with: .opacity)` on the
-   `.reveal` spring, so both halves are used here. Ranges finish inside the
-   first third of entry, which keeps a reveal from stalling half-done on a
-   section taller than the viewport. */
-@keyframes ds-reveal {
-  from { opacity: 0; transform: translate3d(0, 22px, 0); }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-reveal] {
-      animation-name: ds-reveal;
-      animation-fill-mode: both;
-      animation-timing-function: var(--e-reveal);
-      animation-timeline: view();
-      animation-range: entry 2% entry 34%;
-    }
-    /* Siblings in a row arrive in order rather than as a slab. */
-    [data-reveal="2"] { animation-range: entry 8% entry 40%; }
-    [data-reveal="3"] { animation-range: entry 14% entry 46%; }
-  }
-
-  /* Reduce Motion keeps the arrival legible but removes the movement, which is
-     the substitution MotionSystem prescribes. */
-  @media (prefers-reduced-motion: reduce) {
-    [data-reveal] {
-      animation-name: ds-fade;
-      animation-fill-mode: both;
-      animation-timing-function: ease-out;
-      animation-timeline: view();
-      animation-range: entry 2% entry 20%;
-    }
-  }
-}
-
-@keyframes ds-fade { from { opacity: 0; } }
-
-/* --- Ambient -------------------------------------------------------------
-   DS.Motion.Role.ambient is an 8s autoreversing ease-in-out, used in the app
-   for exactly this: background pulsing. The rings swell from the corner they
-   radiate out of. Reduce Motion resolves this role to `.instant`, i.e. none. */
-@media (prefers-reduced-motion: no-preference) {
-  .echo {
-    transform-origin: 100% 0;
-    animation: ds-breathe 8s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes ds-breathe {
-  from { transform: scale(1);    opacity: .82; }
-  to   { transform: scale(1.06); opacity: 1; }
-}
-
-/* --- Navigation edge ----------------------------------------------------
-   The app fades a scroll edge effect in as content passes under the bar
-   (dsScrollEdgeEffect). A shadow is not movement, so it is not withheld under
-   Reduce Motion. */
-@supports (animation-timeline: scroll()) {
-  .nav {
-    animation-name: ds-nav-edge;
-    animation-fill-mode: both;
-    animation-timing-function: linear;
-    animation-timeline: scroll();
-    animation-range: 0 72px;
-  }
-}
-
-@keyframes ds-nav-edge {
-  from { box-shadow: 0 4px 8px rgba(0, 0, 0, 0); }
-  to   { box-shadow: 0 4px 8px rgba(0, 0, 0, .16); }
-}
-
-/* --- FAQ disclosure -----------------------------------------------------
-   `interpolate-size` plus `::details-content` animates a native <details>
-   with no script. Where it is unsupported the panel simply snaps open. */
-@supports (interpolate-size: allow-keywords) {
-  :root { interpolate-size: allow-keywords; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .faq details::details-content {
-      block-size: 0;
-      overflow: clip;
-      transition: block-size .3s var(--e-smooth), content-visibility .3s;
-      transition-behavior: allow-discrete;
-    }
-    .faq details[open]::details-content { block-size: auto; }
-  }
-}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<nav class="nav" aria-label="Primary">
-  <div class="wrap nav-in">
-    <a class="brand" href="index.html">
-      <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><clipPath id="cog-mark-clip"><rect width="1024" height="1024" rx="232" ry="232"/></clipPath><g clip-path="url(#cog-mark-clip)" transform="translate(0 1024) scale(1 -1)"><path d="M0 0H1024V1024H0Z" fill="#FF6B35"/><path d="M0 170C250 110 770 570 1024 520V0H0Z" fill="#24100C"/><path d="M0 360C250 300 770 760 1024 710V520C770 570 250 110 0 170Z" fill="#FFB45F"/></g></svg>
-      <span>Cognito System</span>
-    </a>
-    <div class="nav-links"><a class="hide-sm" href="index.html#how">How it works</a><a class="hide-sm" href="index.html#features">Features</a><a class="hide-sm" href="index.html#plans">Plans</a><a class="hide-sm" href="privacy.html">Privacy</a><a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6739693298?pt=127515743&amp;ct=Web&amp;mt=8">Get the app</a></div>
-  </div>
-</nav>
-<header class="field" aria-labelledby="legal-h">
-  <span class="echo" aria-hidden="true"><i></i><i></i></span>
-  <div class="wrap legal-hero">
-    <p class="eyebrow field-dim" style="margin:0">Legal</p>
-    <h1 class="d-statmed" id="legal-h">Terms of Use</h1>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://cognitosystem.com/terms.html"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>Terms of Use · Cognito System</title><link rel="stylesheet" href="legal.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><img src="apple-touch-icon.png" alt="">Cognito System</a><a href="privacy.html">Privacy Policy</a></header>
+<main id="main"><div><h1 class="d-statmed" id="legal-h">Terms of Use</h1>
     <p class="lede field-dim">These terms govern your use of the Cognito System app, AI study features, subscriptions, website, and related services.</p>
-    <span class="updated">Last updated: July 19, 2026</span>
-  </div>
-</header>
-<main id="main" class="sheet legal">
-  <div class="wrap legal-body">
-    <div class="card card-xl summary"><h2>Important App Store terms</h2>
-      <p>Your license to the iOS app is also governed by Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard Licensed Application End User License Agreement</a> (“Apple Standard EULA”). These Terms supplement that agreement for Cognito’s services, content, subscriptions, and online features. If there is a conflict, the Apple Standard EULA and mandatory law control to the extent required.</p></div>
+    <span class="updated">Last updated: December 3, 2026</span></div>
+<aside><nav aria-label="Contents"><strong>On this page</strong><a href="#section-0">Important App Store terms</a>
+<a href="#section-1">1. Acceptance and operator</a>
+<a href="#section-2">2. Eligibility</a>
+<a href="#section-3">3. What Cognito System provides</a>
+<a href="#section-4">4. License and acceptable use</a>
+<a href="#section-5">5. Your content</a>
+<a href="#section-6">6. AI-generated content</a>
+<a href="#section-7">7. Exams, education, and medical disclaimer</a>
+<a href="#section-8">8. Subscriptions, trials, and purchases</a>
+<a href="#section-9">9. Third-party services</a>
+<a href="#section-10">10. Privacy and data</a>
+<a href="#section-11">11. Availability, updates, and termination</a>
+<a href="#section-12">12. Intellectual property</a>
+<a href="#section-13">13. Warranty disclaimer and consumer rights</a>
+<a href="#section-14">14. Limitation of liability</a>
+<a href="#section-15">15. Apple-specific acknowledgements</a>
+<a href="#section-16">16. Governing rules and disputes</a>
+<a href="#section-17">17. Changes, severability, and contact</a>
+</nav></aside>
+<details><summary>On this page</summary><nav aria-label="Contents"><a href="#section-0">Important App Store terms</a>
+<a href="#section-1">1. Acceptance and operator</a>
+<a href="#section-2">2. Eligibility</a>
+<a href="#section-3">3. What Cognito System provides</a>
+<a href="#section-4">4. License and acceptable use</a>
+<a href="#section-5">5. Your content</a>
+<a href="#section-6">6. AI-generated content</a>
+<a href="#section-7">7. Exams, education, and medical disclaimer</a>
+<a href="#section-8">8. Subscriptions, trials, and purchases</a>
+<a href="#section-9">9. Third-party services</a>
+<a href="#section-10">10. Privacy and data</a>
+<a href="#section-11">11. Availability, updates, and termination</a>
+<a href="#section-12">12. Intellectual property</a>
+<a href="#section-13">13. Warranty disclaimer and consumer rights</a>
+<a href="#section-14">14. Limitation of liability</a>
+<a href="#section-15">15. Apple-specific acknowledgements</a>
+<a href="#section-16">16. Governing rules and disputes</a>
+<a href="#section-17">17. Changes, severability, and contact</a>
+</nav></details>
+<div><div class="card card-xl summary"><h2 tabindex="-1" id="section-0">Important App Store terms</h2>
+      <p>Your license to Cognito System on iPhone, iPad and Mac is also governed by Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Standard Licensed Application End User License Agreement</a> (“Apple Standard EULA”). These Terms supplement that agreement for Cognito System’s services, content, subscriptions, and online features. If there is a conflict, the Apple Standard EULA and mandatory law control to the extent required.</p></div>
     <article><section>
-        <h2>1. Acceptance and operator</h2>
-        <p>Cognito System (“Cognito,” “we,” “us,” or “our”) is operated by Aleksei Usanov. By downloading, accessing, purchasing, or using Cognito, you agree to these Terms and the <a href="privacy.html">Privacy Policy</a>. If you do not agree, do not use the service.</p>
+        <h2 tabindex="-1" id="section-1">1. Acceptance and operator</h2>
+        <p>Aleksei Usanov (“we,” “us,” or “our”) operates Cognito System. By downloading, accessing, purchasing, or using Cognito System, you agree to these Terms and the <a href="privacy.html">Privacy Policy</a>. If you do not agree, do not use the service.</p>
         <p>Questions can be sent to <a href="mailto:support@cognitosystem.com">support@cognitosystem.com</a>.</p>
       </section>
 
       <section>
-        <h2>2. Eligibility</h2>
-        <p>You must be at least 13 years old to use Cognito. If you are under the age at which you can enter a binding agreement or consent to an online service where you live, your parent or legal guardian must review and accept these Terms for you.</p>
+        <h2 tabindex="-1" id="section-2">2. Eligibility</h2>
+        <p>You must be at least 13 years old to use Cognito System. If you are under the age at which you can enter a binding agreement or consent to an online service where you live, your parent or legal guardian must review and accept these Terms for you.</p>
       </section>
 
       <section>
-        <h2>3. What Cognito provides</h2>
-        <p>Cognito is an educational study system for creating, organizing, and reviewing learning material. Features may include exam-aware AI generation, manual cards, imports from supported sources, FSRS spaced repetition, study modes, tutoring, translation, explanations, skill trees, analytics, notifications, optional iCloud sync, and subscription features.</p>
+        <h2 tabindex="-1" id="section-3">3. What Cognito System provides</h2>
+        <p>Cognito System is an educational study system for creating, organizing, and reviewing learning material. Features may include exam-aware AI generation, manual cards, imports from supported sources, FSRS spaced repetition, study modes, tutoring, translation, explanations, skill trees, analytics, notifications, optional iCloud sync, and subscription features.</p>
         <p>Feature availability, generation limits, supported models, exam formats, source types, and device requirements may change as the product evolves. Some features require an internet connection, compatible hardware, a third-party service, or an active subscription.</p>
       </section>
 
       <section>
-        <h2>4. License and acceptable use</h2>
-        <p>Subject to these Terms and the Apple Standard EULA, you receive a personal, limited, non-exclusive, non-transferable, revocable license to use Cognito on supported Apple-branded devices for personal educational purposes.</p>
+        <h2 tabindex="-1" id="section-4">4. License and acceptable use</h2>
+        <p>Subject to these Terms and the Apple Standard EULA, you receive a personal, limited, non-exclusive, non-transferable, revocable license to use Cognito System on supported Apple-branded devices for personal educational purposes.</p>
         <p>You must not:</p>
         <ul>
-          <li>use Cognito for unlawful, fraudulent, abusive, or harmful activity;</li>
+          <li>use Cognito System for unlawful, fraudulent, abusive, or harmful activity;</li>
           <li>attempt to bypass subscription checks, generation limits, App Check, security controls, or service restrictions;</li>
           <li>reverse engineer, scrape, overload, probe, disrupt, or gain unauthorized access to the app or its services, except where applicable law expressly permits it;</li>
-          <li>use automated means to make excessive requests or resell access to Cognito or its AI services;</li>
+          <li>use automated means to make excessive requests or resell access to Cognito System or its AI services;</li>
           <li>upload malware or content that infringes privacy, intellectual-property, or other rights;</li>
           <li>use generated content to cheat where an institution or exam rule prohibits assistance.</li>
         </ul>
       </section>
 
       <section>
-        <h2>5. Your content</h2>
-        <p>You retain ownership of material you create or lawfully provide to Cognito, including notes, prompts, documents, recordings, images, cards, and decks (“User Content”). You grant us and our service providers a limited license to host, transmit, transform, and process User Content only as needed to operate, secure, and provide the features you request.</p>
+        <h2 tabindex="-1" id="section-5">5. Your content</h2>
+        <p>You retain ownership of material you create or lawfully provide to Cognito System, including notes, prompts, documents, recordings, images, cards, and decks (“User Content”). You grant us and our service providers a limited license to host, transmit, transform, and process User Content only as needed to operate, secure, and provide the features you request.</p>
         <p>You represent that you have the rights and permissions needed to use and process User Content. Do not upload copyrighted textbooks, paid course content, recordings, personal data, or other material unless you are authorized to do so.</p>
-        <p class="note"><strong>Medical and confidential content:</strong> do not enter patient-identifiable information, protected health information, confidential records, trade secrets, or credentials. Cognito is not designed as a medical-record or confidential-document system.</p>
+        <p class="note"><strong>Medical and confidential content:</strong> do not enter patient-identifiable information, protected health information, confidential records, trade secrets, or credentials. Cognito System is not designed as a medical-record or confidential-document system.</p>
       </section>
 
       <section>
-        <h2>6. AI-generated content</h2>
+        <h2 tabindex="-1" id="section-6">6. AI-generated content</h2>
         <p>AI features can produce incomplete, outdated, misleading, or incorrect material. You are responsible for reviewing generated cards, explanations, translations, citations, and recommendations against your syllabus, textbooks, instructors, and authoritative sources before relying on them.</p>
-        <p>Generated output is provided for educational assistance and may not be unique. Other users may receive similar output. To the extent permitted by law, we do not promise ownership, copyrightability, accuracy, or exclusivity of generated content.</p>
+        <p>When you create cards from an eligible Topic, Cognito System may store the topic and original generated questions and answers in a shared cache. Other learners requesting the same topic and settings may receive those cards. Keep private or identifying information out of Topic. The cache excludes My material, uploaded files, links, personal decks, later edits and study history. Editing or deleting your own cards leaves the shared original and other learners’ saved copies unchanged. See the <a href="privacy.html#section-10">Privacy Policy</a> for removal requests.</p>
+<p>Generated output is provided for educational assistance and may not be unique. Other users may receive similar output. To the extent permitted by law, we do not promise ownership, copyrightability, accuracy, or exclusivity of generated content.</p>
       </section>
 
       <section>
-        <h2>7. Exams, education, and medical disclaimer</h2>
-        <p>Cognito is independent and is not endorsed by, sponsored by, or affiliated with exam boards, universities, testing organizations, government education authorities, or the owners of exam names and trademarks shown in the app.</p>
+        <h2 tabindex="-1" id="section-7">7. Exams, education, and medical disclaimer</h2>
+        <p>Cognito System is independent and is not endorsed by, sponsored by, or affiliated with exam boards, universities, testing organizations, government education authorities, or the owners of exam names and trademarks shown in the app.</p>
         <p>Exam formats, syllabi, terminology, scoring, and requirements can change. Selecting an exam helps shape practice but does not guarantee official alignment, admission, certification, a passing score, or any academic result.</p>
-        <p>Medical content is for study only. Cognito does not provide medical advice, diagnosis, treatment, prescribing guidance, or clinical decision support, and must not be used for patient care or emergencies. Qualified professional judgment and current clinical guidance always take priority.</p>
+        <p>Medical content is for study only. Cognito System does not provide medical advice, diagnosis, treatment, prescribing guidance, or clinical decision support, and must not be used for patient care or emergencies. Qualified professional judgment and current clinical guidance always take priority.</p>
       </section>
 
       <section>
-        <h2>8. Subscriptions, trials, and purchases</h2>
-        <p>Cognito may offer free features and auto-renewing subscriptions with different periods, limits, and benefits. Available products, localized prices, billing periods, trial eligibility, and included features are displayed in the App Store purchase sheet before you confirm a transaction.</p>
+        <h2 tabindex="-1" id="section-8">8. Subscriptions, trials, and purchases</h2>
+        <p>Cognito System may offer free features and auto-renewing subscriptions with different periods, limits, and benefits. Cognito System offers monthly, six-month and yearly subscriptions, subject to availability. Cognito System describes included features and limits before purchase. Check the local price, billing period and any trial terms in Apple’s purchase confirmation. A free feature preview does not start a subscription. You keep your saved cards and study progress when paid access ends.</p>
         <ul>
-          <li>Payment is charged to your Apple ID through the App Store.</li>
+          <li>Payment is charged to your Apple Account through the App Store.</li>
           <li>Auto-renewing subscriptions renew unless canceled at least 24 hours before the end of the current period, subject to Apple’s applicable terms.</li>
-          <li>Your Apple ID may be charged for renewal within 24 hours before the current period ends.</li>
-          <li>You can manage or cancel a subscription in your Apple ID subscription settings. Deleting the app does not cancel a subscription.</li>
+          <li>Your Apple Account may be charged for renewal within 24 hours before the current period ends.</li>
+          <li>You can manage or cancel a subscription in your Apple Account subscription settings. Deleting the app does not cancel a subscription.</li>
           <li>If a free trial is offered, it converts to a paid subscription unless canceled before the trial ends. Eligibility is determined by Apple.</li>
           <li>Refunds and billing disputes are handled by Apple under App Store rules and applicable law.</li>
-          <li>Use “Restore Purchases” in the app to restore eligible entitlements associated with your Apple ID.</li>
+          <li>Use “Restore Purchases” in the app to restore eligible entitlements associated with your Apple Account.</li>
         </ul>
         <p>We may change future prices, plans, limits, or included features. Apple will provide any notice or consent required for subscription price changes. Changes do not remove mandatory consumer rights.</p>
       </section>
 
       <section>
-        <h2>9. Third-party services</h2>
-        <p>Cognito uses services provided by Apple, Google Firebase, Google Gemini, Google Search, and content sources you choose to access. Some app versions before 2.7.0 may use DeepSeek as a fallback for compatible text requests. These providers' terms, availability, safety systems, rate limits, and privacy practices may apply. We are not responsible for third-party services outside our reasonable control.</p>
+        <h2 tabindex="-1" id="section-9">9. Third-party services</h2>
+        <p>Cognito System uses services provided by Apple, Google Firebase, Google Gemini, Google Search, and content sources you choose to access. Some app versions before 2.7.0 may use DeepSeek as a fallback for compatible text requests. These providers' terms, availability, safety systems, rate limits, and privacy practices may apply. We are not responsible for third-party services outside our reasonable control.</p>
         <p>Links, imported webpages, videos, papers, and other external material do not imply endorsement. You are responsible for complying with the terms and rights that apply to each source.</p>
       </section>
 
       <section>
-        <h2>10. Privacy and data</h2>
+        <h2 tabindex="-1" id="section-10">10. Privacy and data</h2>
         <p>Our <a href="privacy.html">Privacy Policy</a> explains how local study data, optional iCloud sync, AI requests, Firebase identifiers, analytics, diagnostics, notifications, feedback, purchases, and advertising attribution are handled.</p>
       </section>
 
       <section>
-        <h2>11. Availability, updates, and termination</h2>
-        <p>We work to keep Cognito reliable but do not guarantee uninterrupted or error-free operation. Online features may be unavailable due to maintenance, provider outages, network conditions, regional restrictions, safety controls, or events outside our control.</p>
+        <h2 tabindex="-1" id="section-11">11. Availability, updates, and termination</h2>
+        <p>We work to keep Cognito System reliable but do not guarantee uninterrupted or error-free operation. Online features may be unavailable due to maintenance, provider outages, network conditions, regional restrictions, safety controls, or events outside our control.</p>
         <p>We may update, replace, suspend, or discontinue features when reasonably necessary for security, legal compliance, provider changes, product improvement, or service viability. Where appropriate, we will try to give reasonable notice of material changes.</p>
-        <p>We may restrict or terminate access to online features if you materially breach these Terms, abuse the service, threaten security, or create legal risk. You may stop using Cognito at any time. Subscription cancellation is handled separately through Apple.</p>
+        <p>We may restrict or terminate access to online features if you materially breach these Terms, abuse the service, threaten security, or create legal risk. You may stop using Cognito System at any time. Subscription cancellation is handled separately through Apple.</p>
       </section>
 
       <section>
-        <h2>12. Intellectual property</h2>
-        <p>Cognito, its software, interface, branding, original website content, and related materials are owned by us or our licensors and are protected by applicable intellectual-property laws. These Terms do not transfer ownership of Cognito to you.</p>
+        <h2 tabindex="-1" id="section-12">12. Intellectual property</h2>
+        <p>Cognito System, its software, interface, branding, original website content, and related materials are owned by us or our licensors and are protected by applicable intellectual-property laws. These Terms do not transfer ownership of Cognito System to you.</p>
         <p>Apple, App Store, iCloud, and other third-party names are trademarks of their respective owners. Exam names and marks also belong to their respective owners and are used only to identify study context.</p>
       </section>
 
       <section>
-        <h2>13. Warranty disclaimer and consumer rights</h2>
-        <p>To the maximum extent permitted by law, Cognito and its services are provided “as is” and “as available,” without warranties of accuracy, fitness for a particular purpose, uninterrupted operation, exam performance, or educational outcome.</p>
+        <h2 tabindex="-1" id="section-13">13. Warranty disclaimer and consumer rights</h2>
+        <p>To the maximum extent permitted by law, Cognito System and its services are provided “as is” and “as available,” without warranties of accuracy, fitness for a particular purpose, uninterrupted operation, exam performance, or educational outcome.</p>
         <p>Nothing in these Terms excludes warranties, remedies, or consumer rights that cannot legally be excluded. If the law where you live grants mandatory rights, those rights remain in effect.</p>
       </section>
 
       <section>
-        <h2>14. Limitation of liability</h2>
+        <h2 tabindex="-1" id="section-14">14. Limitation of liability</h2>
         <p>To the maximum extent permitted by law, we are not liable for indirect, incidental, special, consequential, or punitive loss; loss of data, opportunity, grades, admission, certification, revenue, or goodwill; or decisions made using generated content. This limitation does not apply where liability cannot legally be limited, including liability for fraud, intentional misconduct, or other non-excludable matters.</p>
       </section>
 
       <section>
-        <h2>15. Apple-specific acknowledgements</h2>
-        <p>You and we acknowledge that these Terms are between you and us, not Apple. Apple is not responsible for Cognito, its content, maintenance, support, warranties, product claims, legal compliance, or intellectual-property claims, except as required under the Apple Standard EULA or applicable law.</p>
+        <h2 tabindex="-1" id="section-15">15. Apple-specific acknowledgements</h2>
+        <p>You and we acknowledge that these Terms are between you and us, not Apple. Apple is not responsible for Cognito System, its content, maintenance, support, warranties, product claims, legal compliance, or intellectual-property claims, except as required under the Apple Standard EULA or applicable law.</p>
         <p>You represent that you are not located in a country subject to a U.S. Government embargo or designated as supporting terrorism and are not listed on a U.S. Government prohibited or restricted-party list, to the extent this representation is required by Apple’s terms.</p>
-        <p>You must comply with applicable third-party terms when using Cognito. Apple and its subsidiaries are third-party beneficiaries of these Terms and may enforce the Apple-related provisions after your acceptance.</p>
+        <p>You must comply with applicable third-party terms when using Cognito System. Apple and its subsidiaries are third-party beneficiaries of these Terms and may enforce the Apple-related provisions after your acceptance.</p>
       </section>
 
       <section>
-        <h2>16. Governing rules and disputes</h2>
+        <h2 tabindex="-1" id="section-16">16. Governing rules and disputes</h2>
         <p>These Terms are governed by applicable law, including any mandatory consumer protections in your country of residence. Before starting a formal dispute, please contact us so we can try to resolve the issue informally. Nothing here limits your right to use a court, regulator, or alternative dispute process available under mandatory law.</p>
       </section>
 
       <section>
-        <h2>17. Changes, severability, and contact</h2>
-        <p>We may update these Terms when Cognito, providers, or legal requirements change. The current version and date will remain available here. If a provision is unenforceable, the remaining provisions continue to apply. Failure to enforce a provision is not a waiver.</p>
+        <h2 tabindex="-1" id="section-17">17. Changes, severability, and contact</h2>
+        <p>We may update these Terms when Cognito System, providers, or legal requirements change. The current version and date will remain available here. If a provision is unenforceable, the remaining provisions continue to apply. Failure to enforce a provision is not a waiver.</p>
         <p>For support or legal inquiries, email <a href="mailto:support@cognitosystem.com">support@cognitosystem.com</a>.</p>
-      </section></article>
-    <p class="fine" style="margin-top:var(--s-xl)">
-      Also on this site: <a href="privacy.html">Privacy Policy</a> &middot;
-      <a href="mailto:support@cognitosystem.com">support@cognitosystem.com</a>
-    </p>
-  </div>
-</main>
-<footer class="foot">
-  <div class="wrap foot-in">
-    <span>&copy; 2026 Cognito System. Operated by Aleksei Usanov.</span>
-    <div class="foot-links">
-      <a href="index.html">Home</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="mailto:support@cognitosystem.com">Support</a>
-      <a href="https://apps.apple.com/app/apple-store/id6739693298?pt=127515743&amp;ct=Web&amp;mt=8">App Store</a>
-    </div>
-  </div>
-</footer>
-</body>
-</html>
+      </section></article></div></main>
+<footer><a href="index.html">Cognito System</a><a href="privacy.html">Privacy Policy</a><a href="mailto:support@cognitosystem.com">support@cognitosystem.com</a><a href="#main">Back to top</a></footer></body></html>

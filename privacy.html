@@ -1,761 +1,84 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Privacy Policy — Cognito System</title>
-<meta name="description" content="What Cognito stores on your device, what online and AI features process, and the choices available to you.">
-<meta name="theme-color" content="#ba4e27" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#984020" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://cognitosystem.com/privacy.html">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://cognitosystem.com/privacy.html">
-<meta property="og:site_name" content="Cognito System">
-<meta property="og:title" content="Privacy Policy — Cognito System">
-<meta property="og:description" content="What Cognito stores on your device, what online and AI features process, and the choices available to you.">
-<meta property="og:image" content="https://cognitosystem.com/logo-new.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Privacy Policy — Cognito System">
-<meta name="twitter:description" content="What Cognito stores on your device, what online and AI features process, and the choices available to you.">
-<meta name="twitter:image" content="https://cognitosystem.com/logo-new.png">
-<meta name="robots" content="index, follow">
-<style>
-/* ==========================================================================
-   Cognito System — web design tokens.
-   Every value below is lifted from the app's own design system:
-   AnkiMate/DesignSystem/DesignSystem.swift (DS.Radius, DS.Spacing, DS.Shadow,
-   DS.Typography), DesignSystem/ThemeColor.swift (Tangerine #FF6B35) and
-   Dashboard/AmbientHeroHeader.swift (the accent field + echo rings).
-   ========================================================================== */
-
-:root {
-  color-scheme: light dark;
-
-  /* Apple system palette — Light Mode */
-  --bg: #f2f2f7;              /* systemGroupedBackground */
-  --surface: #ffffff;         /* secondarySystemGroupedBackground = DS contentSurface */
-  --fill: #f2f2f7;            /* systemGray6  — DS bgFill */
-  --fill-2: #e5e5ea;          /* systemGray5  — DS bgFillSecondary */
-  --label: #000000;
-  /* Apple ships secondaryLabel at .60, which is 3.4:1 on white — fine behind
-     iOS's larger dynamic type, short of WCAG AA for 15-17px web copy. Same
-     hue, carried at the alpha that clears 4.5:1 on BOTH page planes. */
-  --label-2: rgba(60, 60, 67, .76);
-  --label-3: rgba(60, 60, 67, .30);   /* decorative glyphs only — 1.7:1 */
-  --separator: rgba(60, 60, 67, .29);
-  --hairline: rgba(0, 0, 0, .10);   /* DS.Color.surfaceBorder, light */
-
-  /* Tangerine — the app's default accent, and the field it paints */
-  --accent: #ff6b35;
-  --accent-ink: #ba4e27;      /* accessibleFilledBackground(.light): 5:1 on white */
-  --accent-strong: #ad4924;   /* base x 0.93 — accent text on #f2f2f7 (5.0:1) */
-  --field-top: #d4592c;       /* base x 1.14 */
-  --field-mid: #ba4e27;       /* base */
-  --field-low: #984020;       /* base x 0.82 */
-  --field-bar: #b24b25;       /* base x 0.96 — collapsed bar's lower stop */
-  /* DS.Color.filledButtonLabel = systemBackground: the label on any solid
-     accent control follows the APPEARANCE, not the accent's luminance. */
-  --btn-label: #ffffff;
-  /* The app's compactActionLabel: a control on a permanently white surface
-     keeps the LIGHT-mode accent ink in both appearances
-     (accent.accessibleFilledBackground(scheme: .light)). */
-  --accent-on-white: #ba4e27;
-
-  --green: #34c759;
-
-  /* Accent washes at DS.Opacity tokens, written literally so no browser has to
-     resolve a colour function for a load-bearing surface. */
-  --tint-08: rgba(255, 107, 53, .08);
-  --tint-12: rgba(255, 107, 53, .12);
-  --tint-20: rgba(255, 107, 53, .20);
-
-  /* DS.Radius */
-  --r-sm: 8px;  --r-md: 12px; --r-card: 14px;
-  --r-lg: 16px; --r-xl: 20px; --r-xxxl: 28px;
-
-  /* DS.Shadow */
-  --sh-sm: 0 2px 4px rgba(0, 0, 0, .08);
-  --sh-md: 0 4px 8px rgba(0, 0, 0, .10);
-  --sh-lg: 0 6px 12px rgba(0, 0, 0, .10);
-
-  /* DS.Spacing (4pt grid) */
-  --s-xs: 4px; --s-sm: 8px;  --s-md: 12px; --s-lg: 16px;
-  --s-xl: 24px; --s-xxl: 32px; --s-xxxl: 48px;
-
-  --hit: 44px;                /* DS.Layout.minimumInteractiveDimension */
-  --measure: 700px;           /* DS.Layout.maxContentWidth */
-  --max: 1120px;
-
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-          "Segoe UI", system-ui, sans-serif;
-  --rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont,
-             system-ui, sans-serif;
-  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --surface: #1c1c1e;
-    --fill: #1c1c1e;
-    --fill-2: #2c2c2e;
-    --label: #ffffff;
-    --label-2: rgba(235, 235, 245, .60);
-    --label-3: rgba(235, 235, 245, .30);
-    --separator: rgba(84, 84, 88, .65);
-    --hairline: rgba(255, 255, 255, .14);
-    --accent-ink: #ff6b35;    /* accessibleFilledBackground(.dark) */
-    --accent-strong: #ff6b35;
-    --btn-label: #000000;
-    /* The app sinks the whole field by 0.82 in Dark Mode so a saturated
-       plane never glares against a black content sheet. */
-    --field-top: #ae4924;
-    --field-mid: #984020;
-    --field-low: #7d341a;
-    --field-bar: #92411f;
-    --sh-sm: 0 2px 4px rgba(0, 0, 0, .40);
-    --sh-md: 0 4px 8px rgba(0, 0, 0, .45);
-    --sh-lg: 0 6px 12px rgba(0, 0, 0, .50);
-  }
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-body {
-  margin: 0;
-  min-width: 320px;
-  background: var(--bg);
-  color: var(--label);
-  font-family: var(--sans);
-  font-size: 17px;          /* .body */
-  line-height: 22px;
-  -webkit-font-smoothing: antialiased;
-  -webkit-text-size-adjust: 100%;
-}
-
-img, svg { display: block; max-width: 100%; }
-/* Every inline glyph carries .ic. Without an intrinsic width an SVG falls back
-   to 300x150, which silently blows a row's height apart — this is the floor,
-   and the per-context rules below refine it. DS.Icon.md is 18pt. */
-svg.ic { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: -.18em; }
-a { color: var(--accent-strong); }
-a:hover { color: var(--accent); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-/* --- Apple type ramp (points map 1:1 to px) ------------------------------ */
-.t-large   { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -.4px; }
-.t-title   { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.3px; }
-.t-title2  { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.2px; }
-.t-title3  { font-size: 20px; line-height: 25px; font-weight: 600; letter-spacing: -.2px; }
-.t-head    { font-size: 17px; line-height: 22px; font-weight: 600; }
-.t-body    { font-size: 17px; line-height: 24px; }
-.t-callout { font-size: 16px; line-height: 21px; }
-.t-sub     { font-size: 15px; line-height: 21px; }
-.t-foot    { font-size: 13px; line-height: 18px; }
-.t-cap     { font-size: 12px; line-height: 16px; }
-.t-cap2    { font-size: 11px; line-height: 13px; }
-
-/* Display roles sit above the ramp and are SF Rounded, exactly as
-   DS.Typography.DisplayRole declares (design: .rounded). */
-.d-hero, .d-stat, .d-statmed, .d-display, .d-statsm {
-  font-family: var(--rounded); font-weight: 700; letter-spacing: -.02em;
-}
-.d-hero    { font-size: clamp(40px, 5.4vw, 64px); line-height: 1.03; }
-.d-stat    { font-size: 48px; line-height: 1.05; }
-.d-statmed { font-size: 36px; line-height: 1.1; }
-.d-display { font-size: 32px; line-height: 1.15; }
-.d-statsm  { font-size: 26px; line-height: 1.15; }
-.num       { font-family: var(--rounded); font-variant-numeric: tabular-nums; }
-
-.eyebrow {
-  font-size: 11px; line-height: 13px; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase;
-}
-
-.muted { color: var(--label-2); }
-
-/* --- Layout -------------------------------------------------------------- */
-.wrap { width: min(100% - 40px, var(--max)); margin-inline: auto; }
-.measure { max-width: var(--measure); }
-
-.section { padding: var(--s-xxxl) 0; }
-.section-head { display: flex; flex-direction: column; gap: var(--s-md); margin-bottom: var(--s-xl); }
-.section-head .kicker { color: var(--accent-ink); }
-.section-head p { margin: 0; color: var(--label-2); max-width: 620px; }
-.section-head h2 { margin: 0; max-width: 720px; }
-
-/* --- Controls ------------------------------------------------------------ */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-sm);
-  min-height: 54px;                 /* AmbientPrimaryButtonStyle */
-  padding: 0 var(--s-xl);
-  border: 0; border-radius: var(--r-card);
-  font: inherit; font-size: 17px; font-weight: 600;
-  text-decoration: none; cursor: pointer;
-}
-
-/* Inverted primary: the interface's own plane, carrying the accent, on the
-   accent field — AmbientPrimaryButtonStyle. */
-a.btn-invert, .btn-invert { background: var(--surface); color: var(--accent-ink); box-shadow: var(--sh-md); }
-a.btn-invert:hover, .btn-invert:hover { color: var(--accent-ink); filter: brightness(.98); }
-/* Field-native secondary: the streak chip's white .18 fill. */
-a.btn-ghost, .btn-ghost { background: rgba(255, 255, 255, .18); color: #fff; }
-a.btn-ghost:hover, .btn-ghost:hover { background: rgba(255, 255, 255, .26); color: #fff; }
-/* Filled accent on a content plane. */
-a.btn-accent, .btn-accent { background: var(--accent-ink); color: var(--btn-label); box-shadow: var(--sh-md); }
-a.btn-accent:hover, .btn-accent:hover { color: var(--btn-label); filter: brightness(1.06); }
-a.btn-quiet, .btn-quiet {
-  background: var(--fill-2); color: var(--label);
-  box-shadow: none; border: .75px solid var(--hairline);
-}
-a.btn-quiet:hover, .btn-quiet:hover { color: var(--label); background: var(--separator); }
-.btn-sm { min-height: 36px; padding: 0 var(--s-lg); font-size: 15px; border-radius: 999px; }
-
-/* --- Content surface (dsContentBackground) ------------------------------- */
-.card {
-  background: var(--surface);
-  border: .75px solid var(--hairline);        /* DS.Border.subtle */
-  border-radius: var(--r-card);
-  box-shadow: var(--sh-sm);
-}
-.card-xl { border-radius: var(--r-xl); }
-/* dsContentBackground(accentColor:) → 1pt accent @ DS.Opacity.medium */
-.card-accent { border: 1px solid var(--tint-20); }
-
-/* Icon in a tinted circle — DSIconBadge, the app's most-repeated idiom
-   (40pt circle, fill at DS.Opacity.light = 0.12, body-sized glyph). */
-.badge {
-  flex: none; width: 40px; height: 40px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--tint-12);
-  color: var(--accent-ink);
-}
-.badge svg { width: 20px; height: 20px; }
-.badge .num { font-size: 17px; font-weight: 600; }
-
-/* Chip — TagView, unselected: systemGray5 fill, secondary label,
-   0.5pt separator ring, caption semibold, 8/4 padding. */
-.chip {
-  display: inline-flex; align-items: center;
-  padding: var(--s-xs) var(--s-sm);
-  border-radius: 999px;
-  border: .5px solid var(--separator);
-  background: var(--fill-2);
-  color: var(--label-2);
-  font-size: 12px; line-height: 16px; font-weight: 600;
-}
-
-/* Inset grouped list — one card, hairline separators inset past the glyph. */
-.list { list-style: none; margin: 0; padding: 0; }
-.list > li { display: flex; gap: var(--s-lg); padding: var(--s-lg); align-items: flex-start; }
-.list > li + li { border-top: .75px solid var(--hairline); }
-.list h3 { margin: 0 0 2px; }
-.list p { margin: 0; color: var(--label-2); }
-
-/* --- The accent field --------------------------------------------------- */
-/* Flat colour by design: Liquid Glass stays in the navigation layer.
-   An earlier accent-background attempt in the app got this wrong by keeping
-   glass panels on top of the plane. */
-.field {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  /* Same three stops the app derives from the accent, re-ordered so every
-     stop under text is at least the base: white on base is 4.99:1, white on
-     the lowest stop 6.80:1. The x1.14 highlight is confined to the top 8%,
-     which the navigation bar covers. */
-  background: linear-gradient(to bottom, var(--field-top), var(--field-mid) 8%, var(--field-low));
-  color: #fff;
-}
-.field a:not([class*="btn"]) { color: #fff; }
-/* The app dims field copy to white .80/.75. On the web the same plane has to
-   clear 4.5:1, so secondary field copy stops at .90 and anything 13px or
-   smaller stays pure white. */
-.field-dim { color: rgba(255, 255, 255, .90); }
-.field .eyebrow, .field .notes, .field .updated { color: #fff; }
-
-/* Concentric outlines that give the plane depth without a glow or a glass
-   layer, fading out with distance from the corner they radiate from. */
-.echo {
-  position: absolute; top: -168px; right: -46px; width: 340px; height: 340px;
-  pointer-events: none; z-index: -1;
-  -webkit-mask-image: radial-gradient(circle at 100% 0%, #fff 0 46%, transparent 100%);
-          mask-image: radial-gradient(circle at 100% 0%, #fff 0 46%, transparent 100%);
-}
-.echo i {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  display: block; border-radius: 50%;
-  border-style: solid; border-color: rgba(255, 255, 255, .10);
-}
-.echo i:nth-child(1) { width: 240px; height: 240px; border-width: 26px; }
-.echo i:nth-child(2) {
-  width: 340px; height: 340px; border-width: 14px;
-  border-color: rgba(255, 255, 255, .07);
-}
-
-/* The content sheet rides up over the field's lower edge by
-   AmbientHeroHeader.sheetOverlap = DS.Radius.xxxl. */
-.sheet {
-  position: relative;
-  margin-top: calc(-1 * var(--r-xxxl));
-  border-radius: var(--r-xxxl) var(--r-xxxl) 0 0;
-  background: var(--bg);
-}
-
-/* --- Navigation ---------------------------------------------------------- */
-/* The app's collapsed header: the pinned bar and the expanded field read as
-   the same plane (AmbientFieldPalette.barGradient), so the bar never appears
-   as a second surface floating over the hero. */
-.nav {
-  position: sticky; top: 0; z-index: 30;
-  background: linear-gradient(to bottom, var(--field-mid), var(--field-bar));
-  -webkit-backdrop-filter: saturate(140%) blur(20px);
-          backdrop-filter: saturate(140%) blur(20px);
-  padding-top: env(safe-area-inset-top);
-}
-.nav-in {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: var(--s-xl); min-height: 60px;
-}
-.brand {
-  display: inline-flex; align-items: center; gap: var(--s-md);
-  color: #fff; text-decoration: none; font-size: 17px; font-weight: 600;
-  letter-spacing: -.2px;
-}
-.brand .mark { width: 32px; height: 32px; flex: none; box-shadow: var(--sh-sm); border-radius: 7px; }
-.nav-links { display: flex; align-items: center; gap: var(--s-xl); }
-.nav-links a { color: rgba(255, 255, 255, .92); text-decoration: none; font-size: 15px; }
-.nav-links a:hover { color: #fff; }
-.nav-links a.nav-cta, .nav-cta {
-  min-height: var(--hit); display: inline-flex; align-items: center; padding: 0 var(--s-lg);
-  border-radius: 999px; background: #fff; color: var(--accent-on-white);
-  font-size: 15px; font-weight: 600; text-decoration: none;
-}
-.nav-links a.nav-cta:hover, .nav-cta:hover { color: var(--accent-on-white); background: #f2f2f7; }
-@media (max-width: 720px) { .nav-links .hide-sm { display: none; } }
-
-.skip {
-  position: fixed; z-index: 100; left: 16px; top: 12px;
-  padding: 10px 14px; border-radius: var(--r-md);
-  background: var(--surface); color: var(--label); text-decoration: none;
-  transform: translateY(-160%);
-}
-.skip:focus { transform: none; }
-
-/* --- Hero --------------------------------------------------------------- */
-.hero { padding: var(--s-xxxl) 0 calc(var(--s-xxxl) + var(--r-xxxl)); }
-.hero-grid {
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  align-items: center; gap: clamp(32px, 5vw, 72px);
-}
-.hero h1 { margin: var(--s-lg) 0 var(--s-lg); max-width: 15ch; }
-.hero h1 .q { color: rgba(255, 255, 255, .72); display: block; }
-.hero h1 .a { display: block; }
-.hero-lede { margin: 0; max-width: 44ch; font-size: 17px; line-height: 25px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-md); margin-top: var(--s-xl); }
-.notes { display: flex; flex-wrap: wrap; gap: var(--s-lg); margin: var(--s-xl) 0 0; padding: 0; list-style: none; }
-.notes li { display: inline-flex; align-items: center; gap: var(--s-sm); font-size: 13px; }
-.notes svg { width: 14px; height: 14px; flex: none; }
-
-/* --- Device frame ------------------------------------------------------- */
-.device-slot { display: grid; place-items: center; }
-/* The frame's proportions come from the capture itself (iPhone 17 Pro,
-   402x874pt), so the screenshot is never cropped or letterboxed. */
-.phone {
-  width: min(410px, 100%);
-  padding: 10px; border-radius: 54px; background: #1c1c1e;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .30), inset 0 0 0 .75px rgba(255, 255, 255, .12);
-}
-.screen {
-  aspect-ratio: 402 / 874;
-  overflow: hidden; border-radius: 44px; background: #fff;
-}
-.screen img { width: 100%; height: 100%; object-fit: cover; }
-
-/* --- Proof strip -------------------------------------------------------- */
-.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.proof > div { padding: var(--s-xl); }
-.proof > div + div { border-left: .75px solid var(--hairline); }
-.proof dt { font-family: var(--rounded); font-size: 36px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; color: var(--accent-ink); }
-.proof dd { margin: var(--s-xs) 0 0; color: var(--label-2); font-size: 13px; line-height: 18px; }
-
-/* --- Chip cloud --------------------------------------------------------- */
-.cloud { display: flex; flex-wrap: wrap; gap: var(--s-sm); }
-.fine { margin: var(--s-lg) 0 0; color: var(--label-2); font-size: 13px; line-height: 18px; max-width: 68ch; }
-
-/* --- Steps -------------------------------------------------------------- */
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-lg); }
-.step { padding: var(--s-xl); }
-.step h3 { margin: var(--s-lg) 0 var(--s-sm); }
-.step p { margin: 0; color: var(--label-2); font-size: 15px; line-height: 21px; }
-
-/* --- Feature lists ------------------------------------------------------ */
-/* Both grouped cards stretch to the taller one, and their rows share one
-   track height, so the hairline separators line up straight across the pair
-   instead of drifting with each row's copy length. */
-.cols-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-lg); align-items: stretch; }
-.cols-2 > .list { display: grid; grid-auto-rows: 1fr; }
-.list h3 { font-size: 17px; line-height: 22px; font-weight: 600; }
-.list p { font-size: 15px; line-height: 21px; }
-
-/* --- Privacy band ------------------------------------------------------- */
-.band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: var(--s-xxl); padding: var(--s-xl); align-items: center; }
-.band h2 { margin: var(--s-md) 0; }
-.band p { margin: 0 0 var(--s-lg); color: var(--label-2); }
-.band .list > li { padding: var(--s-md) 0; align-items: center; }
-.band .list > li:first-child { padding-top: 0; }
-/* `.band p` carries a 16px bottom margin for the prose column. Inside the
-   list that margin made each paragraph's box 37px tall while the glyph beside
-   it stayed 20px, so centring the row put the text 8px above the check. */
-.band .list p { margin: 0; }
-.band .list svg { width: 20px; height: 20px; flex: none; color: var(--green); }
-
-/* --- Plans -------------------------------------------------------------- */
-.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-lg); align-items: stretch; }
-/* Column layout so the call to action sits on the card's floor whatever
-   the list above it costs — the two cards then end on the same line. */
-.plan { padding: var(--s-xl); display: flex; flex-direction: column; }
-.plan .tier { color: var(--accent-ink); }
-.plan h3 { margin: var(--s-sm) 0 var(--s-sm); }
-.plan > p { margin: 0 0 var(--s-lg); color: var(--label-2); font-size: 15px; line-height: 21px; }
-.plan ul { list-style: none; margin: 0 0 var(--s-xl); padding: 0; display: grid; gap: var(--s-md); }
-.plan ul:last-of-type { margin-bottom: auto; }
-.plan .btn { margin-top: var(--s-xl); }
-.plan li { display: flex; gap: var(--s-md); align-items: flex-start; font-size: 15px; line-height: 21px; }
-.plan li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--accent-ink); }
-.plan .btn { width: 100%; }
-.plan-note { margin: var(--s-lg) 0 0; color: var(--label-2); font-size: 13px; line-height: 18px; max-width: 84ch; }
-
-/* --- FAQ ---------------------------------------------------------------- */
-.faq > details { border-top: .75px solid var(--hairline); }
-.faq > details:first-child { border-top: 0; }
-.faq summary {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--s-lg);
-  min-height: var(--hit); padding: var(--s-lg);
-  font-size: 17px; font-weight: 600; cursor: pointer; list-style: none;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary svg { width: 18px; height: 18px; flex: none; color: var(--label-3); transition: transform .2s ease-in-out; }
-.faq details[open] summary svg { transform: rotate(45deg); }
-@media (prefers-reduced-motion: reduce) { .faq summary svg { transition: none; } }
-.faq details > p { margin: 0; padding: 0 var(--s-lg) var(--s-lg); color: var(--label-2); font-size: 15px; line-height: 21px; max-width: 76ch; }
-
-/* --- Closing field + footer -------------------------------------------- */
-.close { padding: var(--s-xxxl) 0; text-align: center; }
-.close h2 { margin: 0 auto var(--s-md); max-width: 22ch; }
-.close p { margin: 0 auto var(--s-xl); max-width: 52ch; color: rgba(255, 255, 255, .90); }
-.close .btn { margin-inline: auto; }
-
-.foot { padding: var(--s-xl) 0 calc(var(--s-xl) + env(safe-area-inset-bottom)); background: var(--bg); }
-.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-md); }
-.foot, .foot a { color: var(--label-2); font-size: 13px; line-height: 18px; }
-.foot a { text-decoration: none; }
-.foot a:hover { color: var(--label); }
-.foot-links { display: flex; flex-wrap: wrap; gap: var(--s-lg); }
-.foot-links a { padding-block: var(--s-sm); }
-
-/* --- Legal pages -------------------------------------------------------- */
-.legal-hero { padding: var(--s-xxl) 0 calc(var(--s-xxl) + var(--r-xxxl)); }
-.legal-hero h1 { margin: var(--s-md) 0; }
-.legal-hero .lede { margin: 0; max-width: 60ch; font-size: 17px; line-height: 25px; }
-.legal-hero .updated { display: inline-block; margin-top: var(--s-lg); font-size: 13px; }
-.legal { padding: var(--s-xl) 0 var(--s-xxxl); }
-.legal-body { max-width: var(--measure); }
-.legal-body section { padding: var(--s-xl) 0; border-top: .75px solid var(--hairline); }
-.legal-body section:first-of-type { border-top: 0; }
-.legal-body h2 { margin: 0 0 var(--s-md); font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.2px; }
-.legal-body h3 { margin: var(--s-lg) 0 var(--s-sm); font-size: 17px; line-height: 22px; font-weight: 600; }
-.legal-body p, .legal-body li { color: var(--label-2); font-size: 16px; line-height: 24px; }
-.legal-body p { margin: 0 0 var(--s-md); }
-.legal-body ul { margin: 0 0 var(--s-md); padding-left: var(--s-xl); display: grid; gap: var(--s-sm); }
-.legal-body strong { color: var(--label); font-weight: 600; }
-.summary { padding: var(--s-xl); margin-bottom: var(--s-xl); }
-.summary h2 { margin: 0 0 var(--s-md); font-size: 20px; line-height: 25px; font-weight: 600; }
-.summary ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-md); }
-.summary li { display: flex; gap: var(--s-md); align-items: flex-start; font-size: 15px; line-height: 21px; color: var(--label-2); }
-.summary li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--accent-ink); }
-.note {
-  padding: var(--s-lg); border-radius: var(--r-card);
-  background: var(--tint-08);
-  border: .75px solid var(--tint-20);
-}
-.note p:last-child { margin-bottom: 0; }
-.toc { display: flex; flex-wrap: wrap; gap: var(--s-sm); margin-bottom: var(--s-xl); }
-.toc a { text-decoration: none; }
-.toc a:hover .chip { background: var(--separator); }
-
-/* --- Responsive --------------------------------------------------------- */
-@media (max-width: 1000px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .band { grid-template-columns: minmax(0, 1fr); gap: var(--s-xl); }
-}
-@media (max-width: 860px) {
-  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .proof > div:nth-child(3) { border-left: 0; }
-  .proof > div:nth-child(n + 3) { border-top: .75px solid var(--hairline); }
-  .steps, .cols-2, .plans { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 560px) {
-  .wrap { width: calc(100% - 32px); }
-  .phone { border-radius: 46px; }
-  .screen { border-radius: 36px; }
-  .section { padding: var(--s-xxl) 0; }
-  .proof { grid-template-columns: minmax(0, 1fr); }
-  .proof > div + div { border-left: 0; border-top: .75px solid var(--hairline); }
-  .hero-actions .btn { width: 100%; }
-}
-
-/* Tables inside legal copy scroll inside their own container so the page body
-   never scrolls horizontally. */
-.tablewrap { overflow-x: auto; margin: 0 0 var(--s-md); -webkit-overflow-scrolling: touch; }
-.legal-body table { width: 100%; min-width: 460px; border-collapse: collapse; }
-.legal-body th, .legal-body td {
-  text-align: left; vertical-align: top;
-  padding: var(--s-md); border-bottom: .75px solid var(--hairline);
-  font-size: 15px; line-height: 21px; color: var(--label-2);
-}
-.legal-body th { color: var(--label); font-weight: 600; font-size: 13px; line-height: 18px; }
-.legal-body tbody tr:last-child td { border-bottom: 0; }
-
-/* ==========================================================================
-   Motion — mapped from the app's own semantic motion system,
-   AnkiMate/DesignSystem/MotionSystem.swift.
-
-   Its springs are converted to CSS `linear()` easings sampled from the real
-   step response rather than eyeballed as a cubic-bezier, so the page settles
-   on exactly the curves the app settles on:
-
-     DS.Motion.Role.reveal   spring(response 0.48, damping 0.86)  — content arriving
-     .smooth(0.34, bounce 0)                                      — the accent field's
-                                                                    launch cascade
-     DS.Motion.Role.press    easeOut 0.14
-     DS.Motion.Role.ambient  easeInOut 8s, repeating, autoreversing
-
-   Two rules from that file are honoured literally rather than loosely:
-
-   1. "Spatial changes must never be interpolated with Reduce Motion." Every
-      transform below sits inside `prefers-reduced-motion: no-preference`, and
-      content arriving falls back to the specified `.fade(duration: 0.16)`.
-   2. The accent field's cascade is transform-only. The app's comment is
-      explicit about why: dimming it produced "a ghosted intermediate state
-      that read as an unfinished load", and the white call to action on an
-      orange plane is exactly where that shows. So the hero moves; it never
-      fades.
-
-   Scroll reveals use native scroll-driven animations, so the page still ships
-   no JavaScript at all. Browsers without them simply render the final state.
-   ========================================================================== */
-
-:root {
-  /* spring(0.48, 0.86) — settles in 0.633s, overshoots 0.50% */
-  --e-reveal: linear(0, 0.0424, 0.1412, 0.2649, 0.3935, 0.5149, 0.6226, 0.7142, 0.7893, 0.849, 0.8953, 0.9301, 0.9557, 0.9739, 0.9864, 0.9947, 0.9999, 1.003, 1.0045, 1.005, 1.0049, 1.0045, 1.0039, 1.0032, 1.0026, 1.0021, 1);
-  --d-reveal: .633s;
-  /* smooth(0.34, bounce 0) — critically damped, settles in 0.498s */
-  --e-smooth: linear(0, 0.0496, 0.1585, 0.2869, 0.4135, 0.5279, 0.6263, 0.7079, 0.7741, 0.8268, 0.8681, 0.9002, 0.9249, 0.9437, 0.958, 0.9688, 0.9768, 0.9829, 0.9874, 0.9907, 0.9932, 0.995, 0.9963, 0.9973, 0.9981, 0.9986, 1);
-  --d-smooth: .498s;
-  /* easeOut 0.14 */
-  --e-press: cubic-bezier(.33, 1, .68, 1);
-  --d-press: .14s;
-  --d-fade: .16s;      /* the Reduce Motion fallback the app specifies */
-}
-
-/* --- Press ---------------------------------------------------------------
-   DS.Motion.pressPresentation is a scale AND a 0.90 opacity dip; only the
-   scale is spatial, so only the scale is withheld under Reduce Motion. */
-.btn {
-  transition: filter var(--d-press) var(--e-press),
-              opacity var(--d-press) var(--e-press),
-              background-color var(--d-press) var(--e-press);
-}
-.btn:active { opacity: .90; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .btn {
-    transition: transform var(--d-press) var(--e-press),
-                box-shadow var(--d-press) var(--e-press),
-                filter var(--d-press) var(--e-press),
-                opacity var(--d-press) var(--e-press),
-                background-color var(--d-press) var(--e-press);
-  }
-  .btn:hover { transform: translate3d(0, -1px, 0); }
-  .btn:active { transform: scale(.98); }
-  .nav-cta { transition: background-color var(--d-press) var(--e-press); }
-}
-
-/* --- The accent field's launch cascade -----------------------------------
-   Travel grows down the stack exactly as AmbientHeroHeader stages it
-   (6, 8, 10, 12pt at 0, 0.02, 0.06, 0.10s). Transform only. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-copy > *,
-  .device-slot {
-    animation: ds-rise var(--d-smooth) var(--e-smooth) both;
-  }
-  .hero-copy > :nth-child(1) { --rise: 6px;  animation-delay: 0s; }
-  .hero-copy > :nth-child(2) { --rise: 8px;  animation-delay: .02s; }
-  .hero-copy > :nth-child(3) { --rise: 10px; animation-delay: .06s; }
-  .hero-copy > :nth-child(4) { --rise: 12px; animation-delay: .10s; }
-  .hero-copy > :nth-child(5) { --rise: 12px; animation-delay: .14s; }
-  .device-slot               { --rise: 14px; animation-delay: .06s; }
-}
-
-@keyframes ds-rise {
-  from { transform: translate3d(0, var(--rise, 8px), 0); }
-}
-
-/* --- Content arriving on scroll ------------------------------------------
-   The app's idiom for this is `.move(edge:).combined(with: .opacity)` on the
-   `.reveal` spring, so both halves are used here. Ranges finish inside the
-   first third of entry, which keeps a reveal from stalling half-done on a
-   section taller than the viewport. */
-@keyframes ds-reveal {
-  from { opacity: 0; transform: translate3d(0, 22px, 0); }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    [data-reveal] {
-      animation-name: ds-reveal;
-      animation-fill-mode: both;
-      animation-timing-function: var(--e-reveal);
-      animation-timeline: view();
-      animation-range: entry 2% entry 34%;
-    }
-    /* Siblings in a row arrive in order rather than as a slab. */
-    [data-reveal="2"] { animation-range: entry 8% entry 40%; }
-    [data-reveal="3"] { animation-range: entry 14% entry 46%; }
-  }
-
-  /* Reduce Motion keeps the arrival legible but removes the movement, which is
-     the substitution MotionSystem prescribes. */
-  @media (prefers-reduced-motion: reduce) {
-    [data-reveal] {
-      animation-name: ds-fade;
-      animation-fill-mode: both;
-      animation-timing-function: ease-out;
-      animation-timeline: view();
-      animation-range: entry 2% entry 20%;
-    }
-  }
-}
-
-@keyframes ds-fade { from { opacity: 0; } }
-
-/* --- Ambient -------------------------------------------------------------
-   DS.Motion.Role.ambient is an 8s autoreversing ease-in-out, used in the app
-   for exactly this: background pulsing. The rings swell from the corner they
-   radiate out of. Reduce Motion resolves this role to `.instant`, i.e. none. */
-@media (prefers-reduced-motion: no-preference) {
-  .echo {
-    transform-origin: 100% 0;
-    animation: ds-breathe 8s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes ds-breathe {
-  from { transform: scale(1);    opacity: .82; }
-  to   { transform: scale(1.06); opacity: 1; }
-}
-
-/* --- Navigation edge ----------------------------------------------------
-   The app fades a scroll edge effect in as content passes under the bar
-   (dsScrollEdgeEffect). A shadow is not movement, so it is not withheld under
-   Reduce Motion. */
-@supports (animation-timeline: scroll()) {
-  .nav {
-    animation-name: ds-nav-edge;
-    animation-fill-mode: both;
-    animation-timing-function: linear;
-    animation-timeline: scroll();
-    animation-range: 0 72px;
-  }
-}
-
-@keyframes ds-nav-edge {
-  from { box-shadow: 0 4px 8px rgba(0, 0, 0, 0); }
-  to   { box-shadow: 0 4px 8px rgba(0, 0, 0, .16); }
-}
-
-/* --- FAQ disclosure -----------------------------------------------------
-   `interpolate-size` plus `::details-content` animates a native <details>
-   with no script. Where it is unsupported the panel simply snaps open. */
-@supports (interpolate-size: allow-keywords) {
-  :root { interpolate-size: allow-keywords; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .faq details::details-content {
-      block-size: 0;
-      overflow: clip;
-      transition: block-size .3s var(--e-smooth), content-visibility .3s;
-      transition-behavior: allow-discrete;
-    }
-    .faq details[open]::details-content { block-size: auto; }
-  }
-}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<nav class="nav" aria-label="Primary">
-  <div class="wrap nav-in">
-    <a class="brand" href="index.html">
-      <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><clipPath id="cog-mark-clip"><rect width="1024" height="1024" rx="232" ry="232"/></clipPath><g clip-path="url(#cog-mark-clip)" transform="translate(0 1024) scale(1 -1)"><path d="M0 0H1024V1024H0Z" fill="#FF6B35"/><path d="M0 170C250 110 770 570 1024 520V0H0Z" fill="#24100C"/><path d="M0 360C250 300 770 760 1024 710V520C770 570 250 110 0 170Z" fill="#FFB45F"/></g></svg>
-      <span>Cognito System</span>
-    </a>
-    <div class="nav-links"><a class="hide-sm" href="index.html#how">How it works</a><a class="hide-sm" href="index.html#features">Features</a><a class="hide-sm" href="index.html#plans">Plans</a><a class="hide-sm" href="privacy.html">Privacy</a><a class="nav-cta" href="https://apps.apple.com/app/apple-store/id6739693298?pt=127515743&amp;ct=Web&amp;mt=8">Get the app</a></div>
-  </div>
-</nav>
-<header class="field" aria-labelledby="legal-h">
-  <span class="echo" aria-hidden="true"><i></i><i></i></span>
-  <div class="wrap legal-hero">
-    <p class="eyebrow field-dim" style="margin:0">Legal</p>
-    <h1 class="d-statmed" id="legal-h">Privacy Policy</h1>
-    <p class="lede field-dim">This policy explains what Cognito stores on your device, what is processed when you use online features, and the choices available to you.</p>
-    <span class="updated">Last updated: October 14, 2026</span>
-  </div>
-</header>
-<main id="main" class="sheet legal">
-  <div class="wrap legal-body">
-    <div class="card card-xl summary"><h2>The short version</h2>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://cognitosystem.com/privacy.html"><link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>Privacy Policy · Cognito System</title><link rel="stylesheet" href="legal.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html"><img src="apple-touch-icon.png" alt="">Cognito System</a><a href="terms.html">Terms of Use</a></header>
+<main id="main"><div><h1 class="d-statmed" id="legal-h">Privacy Policy</h1>
+    <p class="lede field-dim">This policy explains what Cognito System stores on your device, what is processed when you use online features, and the choices available to you.</p>
+    <span class="updated">Last updated: December 3, 2026</span></div>
+<aside><nav aria-label="Contents"><strong>On this page</strong><a href="#section-0">The short version</a>
+<a href="#section-1">1. Who we are and what this policy covers</a>
+<a href="#section-2">2. Information stored on your device and in iCloud</a>
+<a href="#section-3">3. What Google Gemini receives and what Cognito System stores online</a>
+<a href="#section-4">4. App, device, usage, and diagnostic information</a>
+<a href="#section-5">5. Purchases and Apple services</a>
+<a href="#section-6">6. Device permissions</a>
+<a href="#section-7">7. How we use information and our legal bases</a>
+<a href="#section-8">8. Service providers and disclosures</a>
+<a href="#section-9">9. Retention</a>
+<a href="#section-10">10. Your choices and rights</a>
+<a href="#section-11">11. International transfers</a>
+<a href="#section-12">12. Children</a>
+<a href="#section-13">13. Security</a>
+<a href="#section-14">14. Changes and contact</a>
+</nav></aside>
+<details><summary>On this page</summary><nav aria-label="Contents"><a href="#section-0">The short version</a>
+<a href="#section-1">1. Who we are and what this policy covers</a>
+<a href="#section-2">2. Information stored on your device and in iCloud</a>
+<a href="#section-3">3. What Google Gemini receives and what Cognito System stores online</a>
+<a href="#section-4">4. App, device, usage, and diagnostic information</a>
+<a href="#section-5">5. Purchases and Apple services</a>
+<a href="#section-6">6. Device permissions</a>
+<a href="#section-7">7. How we use information and our legal bases</a>
+<a href="#section-8">8. Service providers and disclosures</a>
+<a href="#section-9">9. Retention</a>
+<a href="#section-10">10. Your choices and rights</a>
+<a href="#section-11">11. International transfers</a>
+<a href="#section-12">12. Children</a>
+<a href="#section-13">13. Security</a>
+<a href="#section-14">14. Changes and contact</a>
+</nav></details>
+<div><div class="card card-xl summary"><h2 tabindex="-1" id="section-0">The short version</h2>
       <ul>
-        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>Your cards, decks, study history, progress, and settings are stored locally by default.</li>
-        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>iCloud sync uses your private CloudKit database when enabled and available for your device.</li>
-        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>AI and online features process the content you choose to send so they can provide the requested result.</li>
-        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>Cognito uses Firebase for essential app infrastructure, product analytics, diagnostics, notifications, and selected cloud features.</li>
-        <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>We do not sell personal information and do not use third-party advertising SDKs or cross-app advertising tracking.</li>
+        <li><strong>No registration required.</strong> You can use Cognito System without providing your name or email address. Cognito System has no public profiles or messaging between learners.</li>
+        <li>Your cards, decks, study history, progress, and settings are stored locally by default.</li>
+        <li>iCloud sync uses your private CloudKit database when enabled and available for your device.</li>
+        <li>AI features send relevant study material to Google Gemini. Adaptive Learning can send card content automatically when online preparation is available.</li>
+        <li>Cognito System uses Firebase for essential app infrastructure, product analytics, diagnostics, notifications, and selected cloud features.</li>
+        <li>We do not sell personal information and do not use third-party advertising SDKs or cross-app advertising tracking.</li>
       </ul></div>
     <article><section>
-        <h2>1. Who we are and what this policy covers</h2>
-        <p>Cognito System (“Cognito,” “we,” “us,” or “our”) is operated by Aleksei Usanov. This policy applies to Cognito for iPhone, iPad and Mac, cognitosystem.com, and related support interactions.</p>
+        <h2 tabindex="-1" id="section-1">1. Who we are and what this policy covers</h2>
+        <p>Aleksei Usanov (“we,” “us,” or “our”) operates Cognito System. This policy applies to Cognito System for iPhone, iPad and Mac, cognitosystem.com, and related support interactions.</p>
         <p>For privacy questions or requests, email <a href="mailto:support@cognitosystem.com">support@cognitosystem.com</a>.</p>
       </section>
 
       <section>
-        <h2>2. Information stored on your device and in iCloud</h2>
+        <h2 tabindex="-1" id="section-2">2. Information stored on your device and in iCloud</h2>
         <h3>Local study data</h3>
         <p>Your cards, decks, folders, tags, scheduling state, study history, goals, app settings, and other learning data are stored locally on your device. This makes normal library access and study possible offline.</p>
         <h3>iCloud sync</h3>
         <p>When iCloud sync is enabled and available, Apple CloudKit synchronizes supported study data through the private database associated with your iCloud account. Private CloudKit data is controlled through Apple’s services and is not publicly accessible. Apple’s terms and privacy practices apply to iCloud.</p>
-        <p>On Mac, library synchronization is automatic when iCloud Drive and Cognito’s iCloud access are available through the same Apple Account. Device-level iCloud controls are provided by Apple. Where sync can be disabled, doing so stops future synchronization but does not necessarily delete existing local copies or data already stored in your iCloud account.</p>
+        <p>On Mac, library synchronization is automatic when iCloud Drive and Cognito System’s iCloud access are available through the same Apple Account. Device-level iCloud controls are provided by Apple. Where sync can be disabled, doing so stops future synchronization but does not necessarily delete existing local copies or data already stored in your iCloud account.</p>
       </section>
 
       <section>
-        <h2>3. Content processed by AI and online features</h2>
-        <p>When you choose an AI or online feature, Cognito sends the content needed to perform that request. Depending on the feature, this may include:</p>
+        <h2 tabindex="-1" id="section-3">3. What Google Gemini receives and what Cognito System stores online</h2>
+        <p>Cognito System sends requests to Google Gemini through Firebase AI Logic or our online services. Gemini returns the generated content. Some features also use Google Search.</p>
+        <p><strong>Check what you share.</strong> Gemini can receive personal details inside your materials, such as a name on a PDF, a face in a photo or someone’s voice in a recording. Automatic checks cannot reliably remove these details.</p>
+        <h3>What Cognito System sends to Gemini</h3>
+        <p>The information depends on the feature you use and which features are available on your device.</p>
         <ul>
-          <li>topics, prompts, card text, answers, tags, language, selected exam format, and generation settings;</li>
-          <li>documents, images, handwritten notes, audio recordings, microphone input, or extracted text;</li>
-          <li>webpage, YouTube, or arXiv URLs and content retrieved from those sources;</li>
-          <li>questions and conversation context used by Tutor, Voice Tutor, explanations, hints, translation, rewriting, quality review, or search-grounded generation;</li>
-          <li>generated output returned to the app.</li>
+          <li><strong>Creating cards.</strong> Your topic or notes, instructions, language, selected exam format and generation settings. Depending on the source, Gemini may receive the PDF itself, an image, handwriting, recorded audio, extracted text, or a link to a webpage, YouTube video or arXiv paper.</li>
+          <li><strong>Tutor and answer checking.</strong> Opening an explanation can send the question and answer on your card. Checking a written answer also sends what you typed.</li>
+          <li><strong>Voice Tutor and Teach Back.</strong> Voice sessions stream microphone audio in real time. Gemini can also receive the topic, relevant card text, your typed explanation or a transcript, and conversation context.</li>
+          <li><strong>Translation and editing.</strong> Relevant card text, notes, tags or topics and the requested language. If you translate a whole deck, Cognito System sends its questions, answers and notes in batches.</li>
+          <li><strong>Study insights and weekly recaps.</strong> Review counts, accuracy, session length, streak, number of cards mastered and selected questions you found easy or difficult.</li>
+          <li><strong>Exercises and Adaptive Learning.</strong> The question, reference answer, language and requested format. Automatic preparation can also send existing alternatives, difficulty and the type of change requested.</li>
         </ul>
-        <p>Cognito generally processes AI requests through Google Firebase AI Logic and Google Gemini. Search-grounded features may use Google Search. Provider processing, security, retention, and international transfer practices may apply.</p>
-        <p>Some app versions before 2.7.0 may send compatible text requests to DeepSeek if Gemini fails before returning output. Both providers may process the same request. After a successful fallback, these versions may temporarily continue using DeepSeek for compatible text requests. Routing does not determine your country or storefront. Media, Live audio, URL context and explicitly requested Google Search do not use this fallback. Cognito 2.7.0 removed this fallback.</p>
+        <p>Firebase uses technical identifiers to run online features. For exercises and adaptive cards, our service keeps user and purchase identifiers out of the content it sends to Gemini. See <a href="#section-4">section 4</a> for identifiers and <a href="#section-9">section 9</a> for retention.</p>
+        <p>Google’s processing, security, retention and international transfer practices may apply.</p>
+        <p>Some app versions before 2.7.0 may send compatible text requests to DeepSeek if Gemini fails before returning output. Both providers may process the same request. After a successful fallback, these versions may temporarily continue using DeepSeek for compatible text requests. Routing does not determine your country or storefront. Media, Live audio, URL context and explicitly requested Google Search do not use this fallback. Cognito System 2.7.0 removed this fallback.</p>
 
         <h3>Shared topic cache</h3>
         <p>Eligible card creation from an ordinary study topic may store the topic and original AI-generated questions and answers in a shared Firestore cache. A later request with the same topic and generation settings may reuse that result. Cached answers are not represented as teacher-reviewed. This technical cache is not a public profile or sharing feed.</p>
@@ -763,12 +86,14 @@ a.btn-quiet:hover, .btn-quiet:hover { color: var(--label); background: var(--sep
         <p>Cache records include generation settings, timestamps, expiry and a pseudonymous contributor identifier used for service integrity and privacy requests. Other learners do not receive that identifier. Editing or deleting a personal card does not change the cached original or copies already saved by other learners.</p>
         <h3>Saved exercises</h3>
         <p>Preparing an AI exercise sends the question, answer and relevant exercise settings to our online services and AI provider. Prepared results and operation records may be stored to recover interrupted preparation and find previously saved exercises without another generation. Service identifiers and entitlement or allowance records support recovery, access checks and abuse prevention. Personal library deletion does not automatically remove these service records.</p>
-        <p class="note"><strong>Do not submit confidential or patient-identifiable information.</strong> Cognito is a study tool, not a system for storing medical records or protected health information. Remove names, dates of birth, record numbers, faces, and other identifying details before using medical study material.</p>
+<h3>Adaptive Learning</h3>
+<p>Adaptive Learning is on by default for eligible subscribers when the feature is available. If online preparation is also available, Cognito System can automatically request alternative questions or answer choices during study. Our service sends the question, answer, existing alternatives, language and difficulty to Google Gemini. It uses card and operation identifiers and purchase verification data to manage requests and limits. Turn off Adaptive Learning in Settings to stop new automatic requests.</p>
+        <p class="note"><strong>Do not submit confidential or patient-identifiable information.</strong> Cognito System is a study tool, not a system for storing medical records or protected health information. Remove names, dates of birth, record numbers, faces, and other identifying details before using medical study material.</p>
       </section>
 
       <section>
-        <h2>4. App, device, usage, and diagnostic information</h2>
-        <p>Cognito uses Firebase services to operate, protect, understand, and improve the app. Depending on the feature and your device settings, the following information may be processed:</p>
+        <h2 tabindex="-1" id="section-4">4. App, device, usage, and diagnostic information</h2>
+        <p>Cognito System uses Firebase services to operate, protect, understand, and improve the app. Depending on the feature and your device settings, the following information may be processed:</p>
         <ul>
           <li><strong>Anonymous authentication and installation identifiers:</strong> a Firebase anonymous user identifier and Firebase installation identifiers used to provide cloud-backed functionality and maintain service integrity.</li>
           <li><strong>Product analytics:</strong> app interactions, feature usage, subscription tier, selected exam or study context, app version, device and operating-system information, language, and coarse region. We design event payloads to avoid card text and user-created study content.</li>
@@ -778,34 +103,35 @@ a.btn-quiet:hover, .btn-quiet:hover { color: var(--label); background: var(--sep
           <li><strong>Optional feedback and surveys:</strong> answers you submit, along with a pseudonymous identifier needed to associate or limit responses.</li>
           <li><strong>Apple Ads attribution:</strong> non-content campaign, ad group, keyword, country, and placement identifiers that help us understand whether an App Store ad led to an install or app open.</li>
         </ul>
-        <p>Cognito does not use this information to track you across apps or websites owned by other companies.</p>
-        <p>Mac Release builds send crash diagnostics to Firebase Crashlytics by default. Turn off Send Crash Reports in Cognito Settings to stop automatic submission and discard pending reports; reports already sent cannot be recalled. Cognito does not add card text or account identifiers as custom Mac crash logs or keys. Development builds and automated tests do not send Mac crash reports. The online services used by Mac still process authentication, installation, security and subscription information needed for their functions.</p>
+        <p>Cognito System does not use this information to track you across apps or websites owned by other companies.</p>
+        <p>On iPhone and iPad, app analytics, performance monitoring and crash reporting are on by default in release builds. Section 10 explains how to turn them off.</p>
+<p>Mac Release builds send crash diagnostics to Firebase Crashlytics by default. Turn off Send Crash Reports in Cognito System Settings to stop automatic submission and discard pending reports; reports already sent cannot be recalled. Cognito System does not add card text or account identifiers as custom Mac crash logs or keys. Development builds and automated tests do not send Mac crash reports. The online services used by Mac still process authentication, installation, security and subscription information needed for their functions.</p>
       </section>
 
       <section>
-        <h2>5. Purchases and Apple services</h2>
+        <h2 tabindex="-1" id="section-5">5. Purchases and Apple services</h2>
         <p>Subscriptions and purchases are processed by Apple through StoreKit and the App Store. We receive purchase status, product identifier, entitlement, transaction, renewal, and eligibility information needed to unlock paid features and restore purchases. We do not receive your full payment card details.</p>
-        <p>If you use Sign in with Apple through a legacy or supported account flow, Apple and Firebase Authentication may process the account identifier and any information you choose to share. New users can use Cognito through silent anonymous authentication without creating a visible account.</p>
+        <p>If you use Sign in with Apple through a legacy or supported account flow, Apple and Firebase Authentication may process the account identifier and any information you choose to share. You do not need to register or sign in to use Cognito System. Firebase can assign an anonymous user ID in the background. This lets our services link related requests without asking for your name or email address.</p>
       </section>
 
       <section>
-        <h2>6. Device permissions</h2>
-        <p>Cognito may request access to the microphone, camera, photo library, files, notifications, or speech-related services when you use a feature that needs them. Available permissions depend on the platform and feature. Access is controlled by Apple’s operating system. You can change permissions in Settings on iPhone and iPad or System Settings on Mac, although the related feature may stop working. Mac deck import and export use native file selection inside App Sandbox; importing a deck does not send the file to Firebase or AI. Saved imported content follows the library’s iCloud synchronization behavior.</p>
+        <h2 tabindex="-1" id="section-6">6. Device permissions</h2>
+        <p>Cognito System may request access to the microphone, camera, photo library, files, notifications, or speech-related services when you use a feature that needs them. Available permissions depend on the platform and feature. Access is controlled by Apple’s operating system. You can change permissions in Settings on iPhone and iPad or System Settings on Mac, although the related feature may stop working. Mac deck import and export use native file selection inside App Sandbox; importing a deck does not send the file to Firebase or AI. Saved imported content follows the library’s iCloud synchronization behavior.</p>
       </section>
 
       <section>
-        <h2>7. How we use information and our legal bases</h2>
+        <h2 tabindex="-1" id="section-7">7. How we use information and our legal bases</h2>
         <p>We process information only for defined purposes:</p>
         <ul>
           <li><strong>Provide the app and requested features:</strong> create and study cards, generate content, synchronize data, deliver notifications, restore purchases, and provide support. Where applicable, this is necessary to perform our agreement with you.</li>
-          <li><strong>Secure and maintain Cognito:</strong> prevent abuse, diagnose crashes, enforce limits, and protect the service. Where applicable, this is based on our legitimate interests in operating a safe and reliable product.</li>
+          <li><strong>Secure and maintain Cognito System:</strong> prevent abuse, diagnose crashes, enforce limits, and protect the service. Where applicable, this is based on our legitimate interests in operating a safe and reliable product.</li>
           <li><strong>Understand and improve the product:</strong> measure feature performance, onboarding, and advertising attribution using limited analytics. Where applicable, this is based on legitimate interests or consent where local law requires it.</li>
           <li><strong>Meet legal obligations:</strong> keep required transaction or compliance records and respond to valid legal requests.</li>
         </ul>
       </section>
 
       <section>
-        <h2>8. Service providers and disclosures</h2>
+        <h2 tabindex="-1" id="section-8">8. Service providers and disclosures</h2>
         <div class="tablewrap"><table>
           <thead><tr><th>Provider</th><th>What it supports</th></tr></thead>
           <tbody>
@@ -821,63 +147,45 @@ a.btn-quiet:hover, .btn-quiet:hover { color: var(--label); background: var(--sep
       </section>
 
       <section>
-        <h2>9. Retention</h2>
+        <h2 tabindex="-1" id="section-9">9. Retention</h2>
         <ul>
           <li>Local study data remains until you delete it, remove the app, or erase the device, subject to device backups.</li>
           <li>iCloud data remains under your iCloud account and Apple’s controls until removed through the app, your devices, or Apple’s services.</li>
-          <li>Crashlytics crash data is generally retained according to Google’s service settings and documentation, commonly for approximately 90 days.</li>
+          <li>Google keeps Crashlytics crash data and associated identifiers for 90 days before it begins removing them from live and backup systems.</li>
           <li>Firebase identifiers, analytics, survey responses, service records, and security logs are retained only as long as needed for the purposes described, configured retention periods, legal obligations, or dispute prevention.</li>
           <li>AI providers may retain or log requests and outputs according to their service terms, safety requirements, and our provider configuration.</li>
           <li>Generated topic-cache entries stop being reused after 30 days and are scheduled for cloud deletion, which may take additional time. A protected local retry queue holds at most 20 original sets for retry within seven days; expired local entries are removed when that queue is next accessed. Copies saved by learners remain in their own collections until deleted. Cache rate-limit records are scheduled to expire after two days; blocked-topic markers may be retained to prevent reintroduction of removed content.</li>
-          <li>Temporary Mac import/export files are removed after use or by expiry cleanup. Exported files you save remain at your chosen destination until you remove them.</li>
+          <li>Our exercise and adaptive preparation services use a 24-hour expiry window for pending source material. Processing can remove it sooner. Saved exercise results expire 30 days after completion. Adaptive results can remain available until the app acknowledges delivery and for 30 days afterward. Cleanup may take additional time. These windows do not apply to copies saved in your library, provider logs or service records used to verify access, enforce limits and prevent duplicate requests.</li>
+<li>Temporary Mac import/export files are removed after use or by expiry cleanup. Exported files you save remain at your chosen destination until you remove them.</li>
         </ul>
       </section>
 
       <section>
-        <h2>10. Your choices and rights</h2>
-        <p>You can edit or delete study content inside Cognito, manage device-level iCloud access and permissions through Apple’s settings, change notification settings where supported, and cancel subscriptions through your Apple Account. On Mac, Send Crash Reports in Cognito Settings controls future automatic crash submission. On supported Mac versions, Firebase product analytics is off by default. You can control collection under Privacy in Cognito Settings with Share usage analytics.</p>
-        <p>To request removal of cached topic content or report private or incorrect content, email <a href="mailto:support@cognitosystem.com">support@cognitosystem.com</a> with the topic and approximate creation date. We may ask for the installation’s Firebase identifier to locate and verify contributor records. Removing a cache record does not delete copies already saved on another learner’s device.</p>
+        <h2 tabindex="-1" id="section-10">10. Your choices and rights</h2>
+        <p>You can edit or delete study content inside Cognito System, manage device-level iCloud access and permissions through Apple’s settings, change notification settings where supported, and cancel subscriptions through your Apple Account. On iPhone and iPad, open Settings → Privacy &amp; Data in Cognito System. Turn off Share app analytics or Share crash reports. Restart Cognito System for changes to automatic performance monitoring to take full effect. Clear AI personalization removes local history only. On Mac, Send Crash Reports in Cognito System Settings controls future automatic crash submission. On supported Mac versions, Firebase product analytics is off by default. You can control collection under Privacy in Cognito System Settings with Share usage analytics.</p>
+        <p>To request removal of cached topic content or report private or incorrect content, email <a href="mailto:support@cognitosystem.com">support@cognitosystem.com</a> with the topic and approximate creation date. We may ask for additional details to verify your request. The cache identifies contributors by a hash of their Firebase Authentication user ID. Never send passwords or authentication tokens. Removing a cache record does not delete copies already saved on another learner’s device.</p>
         <p>Depending on where you live, you may have rights to access, correct, delete, restrict, object to processing of, or receive a portable copy of personal information. You may also have the right to complain to your local data-protection authority.</p>
         <p>To make a privacy request, email <a href="mailto:support@cognitosystem.com">support@cognitosystem.com</a>. Much of our service data is pseudonymous, so we may ask for a diagnostic or Firebase identifier and other information reasonably needed to locate and verify the relevant records. Deleting local app data does not automatically delete records held by service providers.</p>
       </section>
 
       <section>
-        <h2>11. International transfers</h2>
+        <h2 tabindex="-1" id="section-11">11. International transfers</h2>
         <p>Our providers operate globally, so information may be processed in the United States, European Economic Area, and other countries. Where required, transfers are handled using recognized safeguards such as adequacy decisions, contractual protections, or provider data-processing terms.</p>
       </section>
 
       <section>
-        <h2>12. Children</h2>
-        <p>Cognito is intended for users aged 13 and older. If the law where you live requires a higher age for a child to consent to an online service, a parent or legal guardian must approve the use. We do not knowingly collect personal information from children under 13. A parent or guardian who believes a child has provided information should contact us.</p>
+        <h2 tabindex="-1" id="section-12">12. Children</h2>
+        <p>Cognito System is intended for users aged 13 and older. If the law where you live requires a higher age for a child to consent to an online service, a parent or legal guardian must approve the use. We do not knowingly collect personal information from children under 13. A parent or guardian who believes a child has provided information should contact us.</p>
       </section>
 
       <section>
-        <h2>13. Security</h2>
+        <h2 tabindex="-1" id="section-13">13. Security</h2>
         <p>We use technical and organizational safeguards appropriate to the nature of the service, including Apple platform protections, private CloudKit storage, encrypted network transport, Firebase App Check, access controls, and minimized analytics payloads. No storage or transmission method can be guaranteed completely secure.</p>
       </section>
 
       <section>
-        <h2>14. Changes and contact</h2>
-        <p>We may update this policy as Cognito, our providers, or legal requirements change. The current version and update date will remain available on this page. Material changes may also be communicated in the app where appropriate.</p>
+        <h2 tabindex="-1" id="section-14">14. Changes and contact</h2>
+        <p>We may update this policy as Cognito System, our providers, or legal requirements change. The current version and update date will remain available on this page. Material changes may also be communicated in the app where appropriate.</p>
         <p>Questions or requests: <a href="mailto:support@cognitosystem.com">support@cognitosystem.com</a>.</p>
-      </section></article>
-    <p class="fine" style="margin-top:var(--s-xl)">
-      Also on this site: <a href="terms.html">Terms of Use</a> &middot;
-      <a href="mailto:support@cognitosystem.com">support@cognitosystem.com</a>
-    </p>
-  </div>
-</main>
-<footer class="foot">
-  <div class="wrap foot-in">
-    <span>&copy; 2026 Cognito System. Operated by Aleksei Usanov.</span>
-    <div class="foot-links">
-      <a href="index.html">Home</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="mailto:support@cognitosystem.com">Support</a>
-      <a href="https://apps.apple.com/app/apple-store/id6739693298?pt=127515743&amp;ct=Web&amp;mt=8">App Store</a>
-    </div>
-  </div>
-</footer>
-</body>
-</html>
+      </section></article></div></main>
+<footer><a href="index.html">Cognito System</a><a href="terms.html">Terms of Use</a><a href="mailto:support@cognitosystem.com">support@cognitosystem.com</a><a href="#main">Back to top</a></footer></body></html>
